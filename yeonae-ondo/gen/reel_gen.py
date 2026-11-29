@@ -54,13 +54,13 @@ else:
     ROWGAP=0.32 if TYPE=="mbti" else 0.36
 foot=C.get("foot","재미로 보는 MBTI예요 · 과학적으로 검증된 유형 분류는 아니에요 · @yeonae.ondo" if TYPE=="mbti" else "재미로 보는 콘텐츠예요 · @yeonae.ondo")
 TL=C.get("title") or [C["title1"],C["title2"]]
-TS=[fit(x,104,820 if i==0 else 930) for i,x in enumerate(TL)]
+TS=[fit(x,120,940) for i,x in enumerate(TL)]
 TTOP=150; PILL_TOP=TTOP+sum(int(z*1.1) for z in TS)+30; LIST_TOP=PILL_TOP+100
 html=f'''<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="tag an" data-s="0.1" data-k="pop" style="top:80px;left:70px">♥ 연애온도</div>
 <div id="star" style="position:absolute;top:60px;right:80px;font-size:130px">⭐</div>
 <div style="position:absolute;top:170px;bottom:100px;left:60px;right:66px;display:flex;flex-direction:column;justify-content:center">
-<div class="ttl an" data-s="0.25" data-k="big" style="line-height:1.12;padding-left:10px">{"<br>".join(f'<span style="font-size:{z}px">{x}</span>' for x,z in zip(TL,TS))}</div>
+<div class="ttl an" data-s="0.25" data-k="big" style="line-height:1.12;padding-left:10px;white-space:nowrap">{"<br>".join(f'<span style="font-size:{z}px">{x}</span>' for x,z in zip(TL,TS))}</div>
 <div style="margin:38px 0 40px 10px"><div class="an" data-s="0.85" data-k="pop" style="display:inline-block;font-size:34px;font-weight:900;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 24px;letter-spacing:0">{C["pill"]}</div></div>
 <div>{lst}</div>
 </div>
@@ -95,7 +95,7 @@ if TYPE=="ab":
 <div class="tag an" data-s="0.1" data-k="pop" style="top:80px;left:70px">♥ 연애온도</div>
 <div class="an" data-s="0.2" data-k="pop" style="position:absolute;top:80px;left:300px;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 22px;font-size:30px;font-weight:900;letter-spacing:0">A / B 연애 테스트</div>
 <div id="star" style="position:absolute;top:60px;right:80px;font-size:130px">⭐</div>
-<div class="ttl an" data-s="0.35" data-k="big" style="position:absolute;top:190px;left:70px;right:60px;line-height:1.1"><span style="font-size:{fit(C["title1"],100,900)}px">{C["title1"]}</span><br><span style="font-size:{fit(C["title2"],100,900)}px">{C["title2"]}</span></div>
+<div class="ttl an" data-s="0.35" data-k="big" style="position:absolute;top:190px;left:70px;right:60px;line-height:1.1"><span style="font-size:{fit(C["title1"],116,950)}px">{C["title1"]}</span><br><span style="font-size:{fit(C["title2"],116,950)}px">{C["title2"]}</span></div>
 <div class="an" data-s="0.9" data-k="pop" style="position:absolute;top:460px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between">
  <div style="font-size:40px;font-weight:900;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 26px;letter-spacing:0">{C.get("pill","너라면? 3초 안에 골라!")}</div>
  <div id="cd" style="font-family:Black Han Sans;font-size:120px;color:#FFE14D;-webkit-text-stroke:9px #111;paint-order:stroke fill;text-shadow:6px 6px 0 #111;line-height:1">3</div></div>
