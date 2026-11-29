@@ -8,7 +8,7 @@
 | chosung (초성 연애운) | 15:00 | samples/chosung.json |
 | vs (밸런스 게임) | 20:00 | samples/vs.json |
 | mbti (MBTI별 리스트) | 23:00 | samples/mbti.json |
-| action (좋아요·댓글 반응형) | (예약 시각 미정) | samples/action.json |
+| action (좋아요·댓글 반응형) | 21:00 | samples/action.json |
 
 ## 1. 준비
 - T=$(TZ=Asia/Seoul date +%F)
