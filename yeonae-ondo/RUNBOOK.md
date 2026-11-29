@@ -9,6 +9,7 @@
 | vs (밸런스 게임) | 20:00 | samples/vs.json |
 | mbti (MBTI별 리스트) | 23:00 | samples/mbti.json |
 | action (좋아요·댓글 반응형) | 21:00 | samples/action.json |
+| carousel (심리 정보형 캐러셀, 사진 포함) | 18:00 | samples/carousel.json |
 
 ## 1. 준비
 - T=$(TZ=Asia/Seoul date +%F)
@@ -43,3 +44,11 @@
 - 성공 시 posted.json 에 {"date":T,"format":format,"topic":제목,"bg":bg,"media_id":id} 추가 후 commit/push(4번과 같은 방식).
 - 성공: SendUserMessage "오늘 {시각} 연애온도에 「{제목}」 릴스를 올렸습니다 (배경 {색 이름})." 한 줄.
 - 실패: 원인 한 줄 + "직접 업로드해 주세요" + SendUserFile(status proactive, display attach)로 mp4, 캡션은 복사할 수 있게.
+
+## 캐러셀(format=carousel) 추가 규칙
+- 생성기: gen/carousel_gen.py content.json → out_dir/01.jpg(표지)…(N+2).jpg(마지막 저장·팔로우 장). 게시는 create_carousel_post(image_urls 순서대로, 최대 10장 → 항목은 7개까지).
+- 미리 만들어 둔 carousel/{T}/ 폴더(01.jpg…, caption.txt)가 있으면 새로 만들지 않고 그대로 게시한다.
+- 내용: "○○ 7가지" 연애·애착 심리 정보형(신호, 이유, 차이, 방법 등). category 는 "연애심리"·"남녀심리"·"애착유형" 중 하나. title 3줄 배열(한 줄 9~10자), items 7개 {head(14자 이내), body(3줄, <br>, 핵심 문장 <b>)}. 단정적 진단·의학적 표현은 피하고 공감형으로.
+- 사진: pool/pool.json 에서 used 가 비어 있는 사진을 장면(scene)이 각 항목과 가장 맞게 골라 cover_img·items[].img 로 넣는다(경로는 file://절대경로). 쓴 사진의 used 에 T 를 추가해 저장. 안 쓴 사진이 8장보다 적으면 사진 없이(cover_img·img 키 없이) 만들고, 보고에 "사진 창고가 비었습니다 — 새 이미지를 올려 주세요"를 덧붙인다.
+- out_dir: ../carousel/{T}. caption.txt 도 같은 폴더에 저장. 이미지 주소: https://raw.githubusercontent.com/silverstar202407-maker/insta-cards/main/yeonae-ondo/carousel/{T}/NN.jpg (대체: jsDelivr).
+- posted.json 에 같은 날 carousel 항목이 있고 media_id 가 "scheduled-" 로 시작하면 아직 안 올린 것 — 게시 후 실제 id 로 바꾼다. 실제 id 면 중복이므로 끝낸다.
