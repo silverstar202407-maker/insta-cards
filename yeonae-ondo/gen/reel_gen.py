@@ -23,21 +23,36 @@ b{font-weight:900}
 .card{background:#fff;border:4px solid #111;border-radius:18px;box-shadow:6px 6px 0 #111}
 .bdg{border:3px solid #111;border-radius:12px;padding:2px 0;font-weight:900;letter-spacing:1px;font-size:26px;width:118px;text-align:center;margin-right:22px}
 """.replace("BG",C["bg"])
-rows=C["rows"]
-lst="".join(f'<div class="card an row" style="display:flex;align-items:center;height:68px;margin-bottom:13px;padding:0 22px;font-size:36px"><span class="bdg" style="background:{COL[i%4]}">{m}</span><span>{t}</span></div>' for i,(m,t) in enumerate(rows))
-m,t=C["last"]
-lst+=f'<div class="card an row" style="display:flex;align-items:center;height:80px;padding:0 22px;font-size:38px;background:#111;color:#C6FF4D;box-shadow:6px 6px 0 #FF7AA8"><span class="bdg" style="background:#FF7AA8;color:#111;border-color:#fff">{m}</span><b>{t}</b></div>'
-title2_size=104 if len(C["title2"])<=9 else 92
+TYPE=C.get("type","mbti")
+rows=C.get("rows",[]); m,t=C.get("last",["",""])
+def fit(txt,maxpx,width=930):
+    n=sum(0.5 if c in " !?.,~" else 1 for c in txt); return int(min(maxpx, width/(n*0.98)))
+if TYPE=="ab":
+    lst="";ROWGAP=0;foot=""
+elif TYPE=="vs":
+    VS=lambda a,c:f'<div style="flex:1;height:150px;background:{c};border:4px solid #111;border-radius:18px;box-shadow:5px 5px 0 #111;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:38px;line-height:1.25;padding:0 10px;letter-spacing:-1px">{a}</div>'
+    allr=rows+[C["last"]]
+    lst="".join(f'<div class="an row" style="display:flex;align-items:center;gap:14px;margin-bottom:{24 if i<len(allr)-1 else 0}px"><div style="width:52px;font-family:Black Han Sans;font-size:40px;color:{"#FF5C93" if i==len(allr)-1 else "#111"}">{i+1:02d}</div>{VS(a,"#FFD3EC" if i<len(allr)-1 else "#FF9EC8")}<div style="font-family:Black Han Sans;font-size:40px;color:#fff;-webkit-text-stroke:7px #111;paint-order:stroke fill">VS</div>{VS(b,"#C9F0FF" if i<len(allr)-1 else "#7DE3FF")}</div>' for i,(a,b) in enumerate(allr))
+    lst+=f'<div class="an" data-s="{1.3+len(allr)*0.55:.2f}" data-k="pop" style="margin-top:34px;font-size:40px;font-weight:900;letter-spacing:-1px">{C.get("bottom","애인이랑 몇 개 똑같은지 비교해 봐 👀")}</div>'
+    ROWGAP=0.55
+else:
+    bw=118 if TYPE=="mbti" else 74
+    lst="".join(f'<div class="card an row" style="display:flex;align-items:center;height:{68 if TYPE=="mbti" else 74}px;margin-bottom:{13 if TYPE=="mbti" else 16}px;padding:0 22px;font-size:36px"><span class="bdg" style="background:{COL[i%4]};width:{bw}px;{"font-size:32px;" if TYPE!="mbti" else ""}">{a}</span><span>{b}</span></div>' for i,(a,b) in enumerate(rows))
+    lst+=f'<div class="card an row" style="display:flex;align-items:center;height:80px;padding:0 22px;font-size:38px;background:#111;color:#C6FF4D;box-shadow:6px 6px 0 #FF7AA8"><span class="bdg" style="background:#FF7AA8;color:#111;border-color:#fff;width:{bw}px;{"font-size:32px;" if TYPE!="mbti" else ""}">{m}</span><b>{t}</b></div>'
+    ROWGAP=0.32 if TYPE=="mbti" else 0.36
+foot=C.get("foot","재미로 보는 MBTI예요 · 과학적으로 검증된 유형 분류는 아니에요 · @yeonae.ondo" if TYPE=="mbti" else "재미로 보는 콘텐츠예요 · @yeonae.ondo")
+t1=fit(C["title1"],104,820); t2=fit(C["title2"],104)
 html=f'''<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="tag an" data-s="0.1" data-k="pop" style="top:80px;left:70px">♥ 연애온도</div>
 <div id="star" style="position:absolute;top:60px;right:80px;font-size:130px">⭐</div>
-<div class="ttl an" data-s="0.25" data-k="big" style="position:absolute;top:150px;left:70px;right:60px;font-size:104px;line-height:1.05">{C["title1"]}<br><span style="font-size:{title2_size}px">{C["title2"]}</span></div>
+<div class="ttl an" data-s="0.25" data-k="big" style="position:absolute;top:150px;left:70px;right:60px;line-height:1.08"><span style="font-size:{t1}px">{C["title1"]}</span><br><span style="font-size:{t2}px">{C["title2"]}</span></div>
 <div class="an" data-s="0.85" data-k="pop" style="position:absolute;top:400px;left:70px;font-size:34px;font-weight:900;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 24px;letter-spacing:0">{C["pill"]}</div>
 <div style="position:absolute;top:500px;left:60px;right:66px">{lst}</div>
-<div class="an" data-s="7.0" data-k="fade" style="position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:24px;color:#222;font-weight:700;letter-spacing:0">재미로 보는 MBTI예요 · 과학적으로 검증된 유형 분류는 아니에요 · @yeonae.ondo</div>
+<div class="an" data-s="7.0" data-k="fade" style="position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:24px;color:#222;font-weight:700;letter-spacing:0">{foot}</div>
 <script>
+const ROWGAP={ROWGAP};
 const rows=[...document.querySelectorAll('.row')];
-rows.forEach((r,i)=>{{r.dataset.s=(1.3+i*0.32).toFixed(2);r.dataset.k=(i==rows.length-1)?'big':'slide'}});
+rows.forEach((r,i)=>{{r.dataset.s=(1.3+i*ROWGAP).toFixed(2);r.dataset.k=(i==rows.length-1)?'big':'slide'}});
 function back(x){{const c=1.9;x=x-1;return 1+(c+1)*x*x*x+c*x*x}}
 function setT(t){{
  document.querySelectorAll('.an').forEach(e=>{{
@@ -45,7 +60,45 @@ function setT(t){{
   if(k=='slide') tr=`translateX(${{(1-b)*-160}}px)`; if(k=='pop') tr=`scale(${{0.4+0.6*b}})`; if(k=='big') tr=`scale(${{0.3+0.7*b}})`;
   e.style.opacity=p<=0?0:Math.min(1,p*2.5); e.style.transform=tr; e.style.transformOrigin='left center';}});
  const last=rows[rows.length-1],ls=+last.dataset.s+0.6;
- if(t>ls){{const q=Math.max(0,Math.sin((t-ls)*5));last.style.transform=`scale(${{1+0.025*q}})`;last.style.boxShadow=`${{6+4*q}}px ${{6+4*q}}px 0 #FF7AA8`}}
+ if(t>ls && last.classList.contains('card')){{const q=Math.max(0,Math.sin((t-ls)*5));last.style.transform=`scale(${{1+0.025*q}})`;last.style.boxShadow=`${{6+4*q}}px ${{6+4*q}}px 0 #FF7AA8`}}
+ document.getElementById('star').style.transform=`rotate(${{14+10*Math.sin(t*3)}}deg) scale(${{1+0.06*Math.sin(t*6)}})`;
+}}
+</script></body></html>'''
+
+if TYPE=="ab":
+    A,B=C["a"],C["b"]
+    def card(L,d,col,dark):
+        return f'''<div class="card an" data-s="{1.2 if L=='A' else 1.5}" data-k="slide" style="background:{col};border-width:6px;border-radius:28px;box-shadow:10px 10px 0 #111;padding:34px 40px 30px;margin-bottom:40px">
+ <div style="display:flex;align-items:center;gap:30px"><div style="font-family:Black Han Sans;font-size:150px;line-height:1;color:#fff;-webkit-text-stroke:10px #111;paint-order:stroke fill;text-shadow:6px 6px 0 #111">{L}</div>
+ <div style="font-size:50px;font-weight:900;line-height:1.3;letter-spacing:-1.5px">{d["choice"]}</div></div>
+ <div style="border-top:4px dashed #111;margin:28px 0 22px;opacity:.5"></div>
+ <div class="pre" style="text-align:center;font-size:40px;font-weight:700;color:#444">결과는 3초 뒤에 공개 🤫</div>
+ <div class="post" style="opacity:0;display:none"><div style="font-size:46px;font-weight:900">→ <span style="background:linear-gradient(transparent 55%,{dark} 55%)">{d["type"]}</span></div>
+ <div style="font-size:36px;margin-top:12px"><b style="color:#FF3D7F">TIP</b> {d["tip"]}</div></div></div>'''
+    html=f'''<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
+<div class="tag an" data-s="0.1" data-k="pop" style="top:80px;left:70px">♥ 연애온도</div>
+<div class="an" data-s="0.2" data-k="pop" style="position:absolute;top:80px;left:300px;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 22px;font-size:30px;font-weight:900;letter-spacing:0">A / B 연애 테스트</div>
+<div id="star" style="position:absolute;top:60px;right:80px;font-size:130px">⭐</div>
+<div class="ttl an" data-s="0.35" data-k="big" style="position:absolute;top:190px;left:70px;right:60px;line-height:1.1"><span style="font-size:{fit(C["title1"],100,900)}px">{C["title1"]}</span><br><span style="font-size:{fit(C["title2"],100,900)}px">{C["title2"]}</span></div>
+<div class="an" data-s="0.9" data-k="pop" style="position:absolute;top:460px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between">
+ <div style="font-size:40px;font-weight:900;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 26px;letter-spacing:0">{C.get("pill","너라면? 3초 안에 골라!")}</div>
+ <div id="cd" style="font-family:Black Han Sans;font-size:120px;color:#FFE14D;-webkit-text-stroke:9px #111;paint-order:stroke fill;text-shadow:6px 6px 0 #111;line-height:1">3</div></div>
+<div class="an" data-s="0.9" data-k="fade" style="position:absolute;top:610px;left:70px;right:70px;height:20px;border:4px solid #111;border-radius:12px;background:#fff;overflow:hidden"><div id="bar" style="height:100%;background:#FF7AA8;width:100%"></div></div>
+<div style="position:absolute;top:690px;left:60px;right:66px">{card("A",A,"#FFD3EC","#FF9EC8")}{card("B",B,"#C9F0FF","#7DE3FF")}</div>
+<div id="ask" class="an" data-s="6.6" data-k="pop" style="position:absolute;bottom:150px;left:70px;right:70px;text-align:center;font-size:50px;font-weight:900;background:#111;color:#C6FF4D;border-radius:24px;padding:22px 0;box-shadow:8px 8px 0 #FF7AA8;letter-spacing:-1px">{C.get("bottom","너는 어느 쪽이야? 댓글로 알려줘 💬")}</div>
+<div class="an" data-s="7.0" data-k="fade" style="position:absolute;bottom:60px;left:0;right:0;text-align:center;font-size:24px;color:#222;font-weight:700;letter-spacing:0">{C.get("foot","재미로 보는 테스트예요 · @yeonae.ondo")}</div>
+<script>
+function back(x){{const c=1.9;x=x-1;return 1+(c+1)*x*x*x+c*x*x}}
+function setT(t){{
+ document.querySelectorAll('.an').forEach(e=>{{const s=+e.dataset.s,k=e.dataset.k,d=k=='fade'?0.6:0.45;let p=Math.min(1,Math.max(0,(t-s)/d));const b=back(p);let tr='';
+  if(k=='slide') tr=`translateX(${{(1-b)*-200}}px)`; if(k=='pop') tr=`scale(${{0.4+0.6*b}})`; if(k=='big') tr=`scale(${{0.3+0.7*b}})`;
+  e.style.opacity=p<=0?0:Math.min(1,p*2.5); e.style.transform=tr; e.style.transformOrigin='left center';}});
+ const c0=2.4,c1=5.4,cd=document.getElementById('cd'),bar=document.getElementById('bar');
+ const left=Math.max(0,Math.min(3,c1-t)); bar.style.width=(t<c0?100:100*left/3)+'%';
+ const n=Math.ceil(left); cd.textContent=t>=c1?'!':(t<c0?3:n);
+ const ph=(t-c0)%1; cd.style.transform=`scale(${{t>=c0&&t<c1?1+0.25*Math.max(0,1-ph*4):1}})`;
+ const rv=t>=c1+0.1; document.querySelectorAll('.pre').forEach(e=>e.style.display=rv?'none':'block');
+ document.querySelectorAll('.post').forEach((e,i)=>{{e.style.display=rv?'block':'none';const p=Math.min(1,Math.max(0,(t-c1-0.1-i*0.25)/0.4));e.style.opacity=p;e.style.transform=`translateY(${{(1-p)*20}}px)`}});
  document.getElementById('star').style.transform=`rotate(${{14+10*Math.sin(t*3)}}deg) scale(${{1+0.06*Math.sin(t*6)}})`;
 }}
 </script></body></html>'''
