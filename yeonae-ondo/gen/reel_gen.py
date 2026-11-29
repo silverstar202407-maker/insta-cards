@@ -35,6 +35,18 @@ elif TYPE=="vs":
     lst="".join(f'<div class="an row" style="display:flex;align-items:center;gap:14px;margin-bottom:{24 if i<len(allr)-1 else 0}px"><div style="width:52px;font-family:Black Han Sans;font-size:40px;color:{"#FF5C93" if i==len(allr)-1 else "#111"}">{i+1:02d}</div>{VS(a,"#FFD3EC" if i<len(allr)-1 else "#FF9EC8")}<div style="font-family:Black Han Sans;font-size:40px;color:#fff;-webkit-text-stroke:7px #111;paint-order:stroke fill">VS</div>{VS(b,"#C9F0FF" if i<len(allr)-1 else "#7DE3FF")}</div>' for i,(a,b) in enumerate(allr))
     lst+=f'<div class="an" data-s="{1.3+len(allr)*0.55:.2f}" data-k="pop" style="margin-top:34px;font-size:40px;font-weight:900;letter-spacing:-1px">{C.get("bottom","애인이랑 몇 개 똑같은지 비교해 봐 👀")}</div>'
     ROWGAP=0.55
+elif TYPE=="action":
+    ICON={"무시":'<path d="M5 5l14 14M19 5L5 19"/>',"좋아요":'<path d="M12 20l-7.5-7.5a4.5 4.5 0 0 1 7.5-5a4.5 4.5 0 0 1 7.5 5z"/>',"댓글":'<path d="M4 18l1.5-3.5A7.5 7.5 0 1 1 9 18.5z"/>',"공유":'<path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13L21 3"/>',"리포스트":'<path d="M4 9h12l-3-3M20 15H8l3 3"/>',"팔로우":'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>'}
+    BC={"무시":"#E2E2E2","좋아요":"#FFB3E6","댓글":"#7DE3FF","공유":"#FFE14D","리포스트":"#C6FF4D","팔로우":"#FF7AA8"}
+    def arow(lab,txt,last=False):
+        ic=f'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{ICON.get(lab,"")}</svg>'
+        bg="#111" if last else ("#F3F3F3" if lab=="무시" else "#fff")
+        col="#C6FF4D" if last else ("#888" if lab=="무시" else "#111")
+        sh="#FF7AA8" if last else "#111"
+        return f'<div class="card an row" style="display:flex;align-items:center;gap:26px;min-height:150px;margin-bottom:{0 if last else 20}px;padding:18px 26px;background:{bg};color:{col};box-shadow:6px 6px 0 {sh}"><div style="width:150px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:74px;height:74px;border-radius:50%;background:{BC.get(lab,"#fff")};border:4px solid {"#fff" if last else "#111"};display:flex;align-items:center;justify-content:center">{ic}</div><div style="font-weight:900;font-size:30px;letter-spacing:0">{lab}</div></div><div style="font-size:39px;line-height:1.4;letter-spacing:-1px;font-weight:{900 if last else 400}">{txt}</div></div>'
+    lst="".join(arow(a,b) for a,b in rows)+arow(m,t,True)
+    lst+=f'<div class="an" data-s="{1.3+len(rows)*0.6+0.8:.2f}" data-k="pop" style="margin-top:44px;text-align:center;font-size:44px;font-weight:900;letter-spacing:-1px">{C.get("bottom","어떤 버튼 누를지 정했어? 👀")}</div>'
+    ROWGAP=0.6
 else:
     bw=118 if TYPE=="mbti" else 74
     lst="".join(f'<div class="card an row" style="display:flex;align-items:center;height:{68 if TYPE=="mbti" else 74}px;margin-bottom:{13 if TYPE=="mbti" else 16}px;padding:0 22px;font-size:36px"><span class="bdg" style="background:{COL[i%4]};width:{bw}px;{"font-size:32px;" if TYPE!="mbti" else ""}">{a}</span><span>{b}</span></div>' for i,(a,b) in enumerate(rows))

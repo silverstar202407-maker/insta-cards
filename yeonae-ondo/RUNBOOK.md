@@ -8,6 +8,7 @@
 | chosung (초성 연애운) | 15:00 | samples/chosung.json |
 | vs (밸런스 게임) | 20:00 | samples/vs.json |
 | mbti (MBTI별 리스트) | 23:00 | samples/mbti.json |
+| action (좋아요·댓글 반응형) | (예약 시각 미정) | samples/action.json |
 
 ## 1. 준비
 - T=$(TZ=Asia/Seoul date +%F)
@@ -20,6 +21,7 @@
   - mbti: title1 "MBTI별", title2 주제(11자 이내), pill, rows 15개(ESFP,ENFP,ESTP,ENTP,ESFJ,ENFJ,ESTJ,ENTJ,ISFP,INFP,ISTP,INTP,ISFJ,INFJ,ISTJ 순, 12~20자, 핵심어 <b>), last ["INTJ", 반전 한 줄 + 이모지 1개].
   - chosung: title1 "내 이름 첫 초성으로 보는"(또는 "내 이름 마지막 글자 초성으로 보는" 등 변형), title2 주제(예: 오늘의 연애운, 이번 주 연애운, 12월 연애운, 나에게 다가올 인연, 내 연애 스타일, 올겨울 생길 일), pill "쌍자음은 기본 자음으로! (ㄲ→ㄱ)", rows 13개(ㄱ~ㅍ 순: ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍ, 14~22자), last ["ㅎ", 한 줄 + 이모지].
   - vs: title1 상황(예: "썸이라면", "애인이라면", "첫 데이트라면"), title2 "하나만 고른다면?", pill "3초 안에 골라! ⏱", rows 6쌍 + last 1쌍(각 칸 2줄, <br> 로 줄바꿈, 한 줄 8자 이내), bottom 한 줄.
+  - action: title1/title2 "○○ 전에 썸남(좋사)이 / 몰래 이랬으면 좋겠어? + 이모지" 상황 두 줄(각 13자 이내), pill "부담 없이 하나만 눌러 봐 👆", rows 5개 [무시, 좋아요, 댓글, 공유, 리포스트] 순(각 2줄 <br>, 핵심어 <b>; 무시 줄은 아쉬운 행동, 나머지는 점점 설레는 행동), last ["팔로우", 가장 설레는 한 줄 + 이모지], bottom 한 줄. 캡션 둘째 줄은 "좋아요·댓글·공유 중 하나만 눌러 봐 👆" 처럼 반응을 유도.
   - ab: title1/title2 상황 두 줄(각 13자 이내, title2 끝에 이모지 1개 가능), pill "너라면? 3초 안에 골라!", a/b 각각 choice(2줄, <br>), type(‘○○형’ 이름), tip(15자 이내), bottom "너는 어느 쪽이야? 댓글로 알려줘 💬" 등.
 - bg: 아래 순서에서 posted.json 의 **마지막 항목(형식 무관)** bg 다음 색. 매 게시물마다 색이 바뀐다.
   #B9A7FF → #8EC5FF → #FFC7A8 → #9FE8C8 → #FFE58A → #FFB3C7 → #C9B8FF → #A8D8FF → 처음으로
