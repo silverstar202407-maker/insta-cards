@@ -43,9 +43,9 @@ elif TYPE=="action":
         bg="#111" if last else ("#F3F3F3" if lab=="무시" else "#fff")
         col="#C6FF4D" if last else ("#888" if lab=="무시" else "#111")
         sh="#FF7AA8" if last else "#111"
-        return f'<div class="card an row" style="display:flex;align-items:center;gap:26px;min-height:150px;margin-bottom:{0 if last else 20}px;padding:18px 26px;background:{bg};color:{col};box-shadow:6px 6px 0 {sh}"><div style="width:150px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:74px;height:74px;border-radius:50%;background:{BC.get(lab,"#fff")};border:4px solid {"#fff" if last else "#111"};display:flex;align-items:center;justify-content:center">{ic}</div><div style="font-weight:900;font-size:30px;letter-spacing:0">{lab}</div></div><div style="font-size:39px;line-height:1.4;letter-spacing:-1px;font-weight:{900 if last else 400}">{txt}</div></div>'
+        return f'<div class="card an row" style="display:flex;align-items:center;gap:26px;min-height:132px;margin-bottom:{0 if last else 14}px;padding:18px 26px;background:{bg};color:{col};box-shadow:6px 6px 0 {sh}"><div style="width:150px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:74px;height:74px;border-radius:50%;background:{BC.get(lab,"#fff")};border:4px solid {"#fff" if last else "#111"};display:flex;align-items:center;justify-content:center">{ic}</div><div style="font-weight:900;font-size:30px;letter-spacing:0">{lab}</div></div><div style="font-size:39px;line-height:1.4;letter-spacing:-1px;font-weight:{900 if last else 400}">{txt}</div></div>'
     lst="".join(arow(a,b) for a,b in rows)+arow(m,t,True)
-    lst+=f'<div class="an" data-s="{1.3+len(rows)*0.6+0.8:.2f}" data-k="pop" style="margin-top:44px;text-align:center;font-size:44px;font-weight:900;letter-spacing:-1px">{C.get("bottom","어떤 버튼 누를지 정했어? 👀")}</div>'
+    lst+=f'<div class="an" data-s="{1.3+len(rows)*0.6+0.8:.2f}" data-k="pop" style="margin-top:26px;text-align:center;font-size:44px;font-weight:900;letter-spacing:-1px">{C.get("bottom","어떤 버튼 누를지 정했어? 👀")}</div>'
     ROWGAP=0.6
 else:
     bw=118 if TYPE=="mbti" else 74
@@ -53,13 +53,15 @@ else:
     lst+=f'<div class="card an row" style="display:flex;align-items:center;height:80px;padding:0 22px;font-size:38px;background:#111;color:#C6FF4D;box-shadow:6px 6px 0 #FF7AA8"><span class="bdg" style="background:#FF7AA8;color:#111;border-color:#fff;width:{bw}px;{"font-size:32px;" if TYPE!="mbti" else ""}">{m}</span><b>{t}</b></div>'
     ROWGAP=0.32 if TYPE=="mbti" else 0.36
 foot=C.get("foot","재미로 보는 MBTI예요 · 과학적으로 검증된 유형 분류는 아니에요 · @yeonae.ondo" if TYPE=="mbti" else "재미로 보는 콘텐츠예요 · @yeonae.ondo")
-t1=fit(C["title1"],104,820); t2=fit(C["title2"],104)
+TL=C.get("title") or [C["title1"],C["title2"]]
+TS=[fit(x,118 if C.get("title") else 104,940 if C.get("title") else (820 if i==0 else 930)) for i,x in enumerate(TL)]
+TTOP=150; PILL_TOP=TTOP+sum(int(z*1.1) for z in TS)+30; LIST_TOP=PILL_TOP+100
 html=f'''<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="tag an" data-s="0.1" data-k="pop" style="top:80px;left:70px">♥ 연애온도</div>
-<div id="star" style="position:absolute;top:60px;right:80px;font-size:130px">⭐</div>
-<div class="ttl an" data-s="0.25" data-k="big" style="position:absolute;top:150px;left:70px;right:60px;line-height:1.08"><span style="font-size:{t1}px">{C["title1"]}</span><br><span style="font-size:{t2}px">{C["title2"]}</span></div>
-<div class="an" data-s="0.85" data-k="pop" style="position:absolute;top:400px;left:70px;font-size:34px;font-weight:900;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 24px;letter-spacing:0">{C["pill"]}</div>
-<div style="position:absolute;top:500px;left:60px;right:66px">{lst}</div>
+<div id="star" style="position:absolute;top:{40 if C.get("title") else 60}px;right:80px;font-size:{100 if C.get("title") else 130}px">⭐</div>
+<div class="ttl an" data-s="0.25" data-k="big" style="position:absolute;top:{TTOP}px;left:70px;right:40px;line-height:1.1">{"<br>".join(f'<span style="font-size:{z}px">{x}</span>' for x,z in zip(TL,TS))}</div>
+<div class="an" data-s="0.85" data-k="pop" style="position:absolute;top:{PILL_TOP}px;left:70px;font-size:34px;font-weight:900;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 24px;letter-spacing:0">{C["pill"]}</div>
+<div style="position:absolute;top:{LIST_TOP}px;left:60px;right:66px">{lst}</div>
 <div class="an" data-s="7.0" data-k="fade" style="position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:24px;color:#222;font-weight:700;letter-spacing:0">{foot}</div>
 <script>
 const ROWGAP={ROWGAP};
