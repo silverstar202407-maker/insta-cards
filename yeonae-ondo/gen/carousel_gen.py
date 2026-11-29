@@ -39,7 +39,7 @@ for i,it in enumerate(C["items"],1):
     pages.append(page(f'''<div class="tag">♥ 연애온도</div>
 <div style="position:absolute;top:70px;right:70px;font-size:28px;font-weight:900;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 20px;letter-spacing:0;max-width:600px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{" ".join(T)}</div>
 <div style="position:absolute;top:0;bottom:0;left:70px;right:70px;display:flex;flex-direction:column;justify-content:center">
- {f'<div class="card" style="height:400px;margin-bottom:-60px;border-width:6px;background:url({it["img"]}) center/cover"></div>' if it.get("img") else ""}
+ {f'<div class="card" style="height:400px;margin-bottom:-60px;border-width:6px;background:url({it["img"]}) center 30%/cover"></div>' if it.get("img") else ""}
  <div style="position:relative;margin-left:{30 if it.get("img") else 0}px;width:150px;height:150px;border-radius:50%;background:{COL[(i-1)%4]};border:6px solid #111;box-shadow:7px 7px 0 #111;display:flex;align-items:center;justify-content:center;font-family:'Black Han Sans';font-size:84px">{i}</div>
  <div style="margin-top:{30 if it.get("img") else 44}px;font-family:'Black Han Sans';font-size:{fit(it["head"],92 if not it.get("img") else 80,940)}px;line-height:1.15;white-space:nowrap">{it["head"]}</div>
  <div class="card" style="margin-top:{30 if it.get("img") else 44}px;padding:{"34px 46px" if it.get("img") else "54px 56px"};font-size:{40 if it.get("img") else 46}px;line-height:1.55;color:#222">{it["body"]}</div></div>
