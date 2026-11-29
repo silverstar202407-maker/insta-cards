@@ -54,14 +54,16 @@ else:
     ROWGAP=0.32 if TYPE=="mbti" else 0.36
 foot=C.get("foot","재미로 보는 MBTI예요 · 과학적으로 검증된 유형 분류는 아니에요 · @yeonae.ondo" if TYPE=="mbti" else "재미로 보는 콘텐츠예요 · @yeonae.ondo")
 TL=C.get("title") or [C["title1"],C["title2"]]
-TS=[fit(x,118 if C.get("title") else 104,940 if C.get("title") else (820 if i==0 else 930)) for i,x in enumerate(TL)]
+TS=[fit(x,104,820 if i==0 else 930) for i,x in enumerate(TL)]
 TTOP=150; PILL_TOP=TTOP+sum(int(z*1.1) for z in TS)+30; LIST_TOP=PILL_TOP+100
 html=f'''<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="tag an" data-s="0.1" data-k="pop" style="top:80px;left:70px">♥ 연애온도</div>
-<div id="star" style="position:absolute;top:{40 if C.get("title") else 60}px;right:80px;font-size:{100 if C.get("title") else 130}px">⭐</div>
-<div class="ttl an" data-s="0.25" data-k="big" style="position:absolute;top:{TTOP}px;left:70px;right:40px;line-height:1.1">{"<br>".join(f'<span style="font-size:{z}px">{x}</span>' for x,z in zip(TL,TS))}</div>
-<div class="an" data-s="0.85" data-k="pop" style="position:absolute;top:{PILL_TOP}px;left:70px;font-size:34px;font-weight:900;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 24px;letter-spacing:0">{C["pill"]}</div>
-<div style="position:absolute;top:{LIST_TOP}px;left:60px;right:66px">{lst}</div>
+<div id="star" style="position:absolute;top:60px;right:80px;font-size:130px">⭐</div>
+<div style="position:absolute;top:170px;bottom:100px;left:60px;right:66px;display:flex;flex-direction:column;justify-content:center">
+<div class="ttl an" data-s="0.25" data-k="big" style="line-height:1.12;padding-left:10px">{"<br>".join(f'<span style="font-size:{z}px">{x}</span>' for x,z in zip(TL,TS))}</div>
+<div style="margin:38px 0 40px 10px"><div class="an" data-s="0.85" data-k="pop" style="display:inline-block;font-size:34px;font-weight:900;background:#fff;border:4px solid #111;border-radius:30px;padding:6px 24px;letter-spacing:0">{C["pill"]}</div></div>
+<div>{lst}</div>
+</div>
 <div class="an" data-s="7.0" data-k="fade" style="position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:24px;color:#222;font-weight:700;letter-spacing:0">{foot}</div>
 <script>
 const ROWGAP={ROWGAP};
