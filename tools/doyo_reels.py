@@ -10,6 +10,7 @@ data.json 형식:
  "rows":{"신":["관계 태그","헤드라인(~16자, ~날이다)","설명 한 줄(~22자)","활용 한 줄(~18자)"], ... 12지지 모두(자축인묘진사오미신유술해)}}
 1장 = 신자진·해묘미(신,자,진,해,묘,미), 2장 = 인오술·사유축(인,오,술,사,유,축).
 글자가 칸을 넘으면 자동으로 줄이며 'shrink' 로그를 남긴다. 28px 아래로 줄어든 줄은 'OVERFLOW' 로 출력되니 문구를 줄여 다시 실행.
+선택 키 "title"(기본 "오늘의 운세", 예: "이번 주 운세").
 글꼴: 환경변수 FONTDIR (기본 ./node_modules/@fontsource/nanum-myeongjo/files)."""
 import html
 from playwright.sync_api import sync_playwright
@@ -72,7 +73,7 @@ def page(no, name, tag, rows):
     return f"""<!DOCTYPE html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>
 <div class='top'><div class='br'>도요명리</div><div class='en'>{eng}</div></div>
 <div class='panel'><div class='sub'>{e(SUB)}</div>
-<div class='ti'>{name.replace('·',' · ')} <span>오늘의 운세</span></div><div class='tg'>{e(tag)}</div>
+<div class='ti'>{name.replace('·',' · ')} <span>{e(TITLE)}</span></div><div class='tg'>{e(tag)}</div>
 <div class='rows'>{body}</div>
 <div class='cta'>가족·친구 띠도 찾아서 <span>보내 주세요</span></div></div>
 <div class='ft'><span>도요명리</span></div>
@@ -89,7 +90,7 @@ if __name__=="__main__":
     if sys.argv[1]=="ilJin":
         a,b,w=iljin(sys.argv[2]); print(a,b,w); sys.exit()
     data=json.load(open(sys.argv[1],encoding="utf-8")); out=sys.argv[2]; os.makedirs(out,exist_ok=True)
-    SUB=data["sub"]; R=data["rows"]
+    SUB=data["sub"]; R=data["rows"]; TITLE=data.get("title","오늘의 운세")
     G=[("신자진","해묘미","신자진해묘미"),("인오술","사유축","인오술사유축")]
     with sync_playwright() as p:
         b=p.chromium.launch(args=["--no-sandbox"]); pg=b.new_page(viewport={"width":1080,"height":1920})
