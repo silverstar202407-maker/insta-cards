@@ -52,3 +52,9 @@
 - 사진: pool/pool.json 에서 used 가 비어 있는 사진을 장면(scene)이 각 항목과 가장 맞게 골라 cover_img·items[].img 로 넣는다(경로는 file://절대경로). 쓴 사진의 used 에 T 를 추가해 저장. 안 쓴 사진이 8장보다 적으면 사진 없이(cover_img·img 키 없이) 만들고, 보고에 "사진 창고가 비었습니다 — 새 이미지를 올려 주세요"를 덧붙인다.
 - out_dir: ../carousel/{T}. caption.txt 도 같은 폴더에 저장. 이미지 주소: https://raw.githubusercontent.com/silverstar202407-maker/insta-cards/main/yeonae-ondo/carousel/{T}/NN.jpg (대체: jsDelivr).
 - posted.json 에 같은 날 carousel 항목이 있고 media_id 가 "scheduled-" 로 시작하면 아직 안 올린 것 — 게시 후 실제 id 로 바꾼다. 실제 id 면 중복이므로 끝낸다.
+
+## 캐러셀 사진 받기 (2026-11-30부터, 사용자 지정)
+- 매일 11:30 예약이 그날 18시 캐러셀의 주제·문구를 미리 정해 carousel/{T}/plan.json 에 저장하고(제목 title 3줄, category, items 7개 head/body, bg), 사진 8장(표지 1 + 항목 7) 제미나이 프롬프트를 사용자에게 보낸다. 12시 전에 보낸다.
+- 사용자는 사진을 구글 드라이브 폴더 「연애온도 캐러셀 사진」(folder id 1QijYhQI_VEgkoOeT3bKeP6lBLk6DBNMN) 안에 올린다. 날짜 폴더 이름은 T(예: 2026-12-01). 파일 이름 순서 = 장 순서(1 표지, 2~8 항목).
+- 프롬프트 규칙: '파스텔' 단어는 넣지 않는다. 반드시 "세밀한 픽셀아트로 그려 줘"(디테일한 도트, 배경까지 정교하게)를 넣는다. 컬러 픽셀아트, 2:1 가로, 20대 후반 한국인 커플(여자: 어깨 길이 갈색 머리 / 남자: 짧은 검은 머리)로 매일 같은 캐릭터, 인물은 화면 가운데, 글자·로고·워터마크 금지, 8장을 따로따로 1~8번 순서대로 연달아 생성, 중간에 멈추지 말 것. 장면은 plan.json 의 각 항목 내용에 맞게.
+- 18시 예약: 드라이브 「연애온도 캐러셀 사진」/{T} 폴더의 이미지를 search_files(parentId=그 폴더) → 이름순 정렬 → download_file_content 로 받아 저장. 각 이미지는 아래쪽 165px(원본 720px 높이 기준, 높이의 23%)를 잘라 제미나이 반짝이 로고를 없앤다. 8장이 모두 있으면 plan.json 내용 + 사진으로 만든다. 사진이 없거나 8장보다 적으면 pool 의 안 쓴 사진 → 그것도 없으면 사진 없이 plan.json 내용으로 만들고, 보고에 "오늘 사진이 드라이브에 없어 사진 없이 올렸습니다"를 덧붙인다.
