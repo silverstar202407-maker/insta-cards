@@ -1,6 +1,6 @@
 import random, os
 import sys, datetime as dt
-# usage: python3 birth_fortune.py YYYY-MM-DD OUTDIR  -> OUTDIR/YYYY-MM-DD_birth_01..12.jpg
+# usage: python3 birth_fortune.py YYYY-MM-DD OUTDIR  -> OUTDIR/YYYY-MM-DD_birth_01..06.jpg (두 달씩 한 장: 01=1·2월생 … 06=11·12월생)
 D = dt.date.fromisoformat(sys.argv[1]); OUT = sys.argv[2]
 G="갑을병정무기경신임계"; Z="자축인묘진사오미신유술해"
 def gz(i): return G[i%10]+Z[i%12]
@@ -56,35 +56,14 @@ def ctext(d, x, y, txt, font, fill):
     w = d.textlength(txt, font=font)
     d.text((x - w / 2, y), txt, font=font, fill=fill)
 
-def make(month):
+def block(d, month, top):
     rnd = random.Random(SEED * 100 + month)
-    img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
-
-    # title
-    f_t = F("Black", 78)
-    a, b = f"{month}월생", " 오늘의 운세"
-    wa, wb = d.textlength(a, font=f_t), d.textlength(b, font=f_t)
-    x0 = (W - wa - wb) / 2
-    d.text((x0, 52), a, font=f_t, fill=ACCENT)
-    d.text((x0 + wa, 52), b, font=f_t, fill=WHITE)
-    ctext(d, W / 2, 170, DATE_LINE, F("Medium", 34), GRAY)
-
-    # legend
-    lx, ly, lw, lh = 40, 232, 1000, 74
-    d.rounded_rectangle((lx, ly, lx + lw, ly + lh), 16, outline=(90, 90, 90), width=2)
-    pw = (lw - 12 - 4 * 8) / 5
-    for i, (name, _, fg, bg) in enumerate(TIERS):
-        px = lx + 6 + i * (pw + 8)
-        d.rounded_rectangle((px, ly + 8, px + pw, ly + lh - 8), 10, fill=bg)
-        ctext(d, px + pw / 2, ly + 17, name, F("Bold", 27), fg)
-
-    # grid
-    cols, gx, gy, gap = 6, 40, 334, 10
+    d.text((44, top), f"{month}월생", font=F("Black", 40), fill=ACCENT)
+    cols, gx, gy, gap = 8, 40, top + 58, 8
     cw = (1000 - gap * (cols - 1)) / cols
-    ch = 142
+    ch = 96
     used = [set() for _ in TIERS]
-    f_day, f_sc, f_pt, f_lb = F("Bold", 30), F("Black", 62), F("Medium", 24), F("Regular", 23)
+    f_day, f_sc, f_pt = F("Bold", 24), F("Black", 48), F("Medium", 20)
     for day in range(1, DAYS[month - 1] + 1):
         s = max(41, min(99, int(rnd.triangular(40, 100, 88))))
         ti = tier_of(s)
@@ -93,16 +72,36 @@ def make(month):
         _, _, fg, bg = TIERS[ti]
         r, c = divmod(day - 1, cols)
         x, y = gx + c * (cw + gap), gy + r * (ch + gap)
-        d.rounded_rectangle((x, y, x + cw, y + ch), 12, fill=bg)
+        d.rounded_rectangle((x, y, x + cw, y + ch), 10, fill=bg)
         cx = x + cw / 2
-        ctext(d, cx, y + 18, f"{day}일생", f_day, WHITE)
+        ctext(d, cx, y + 8, f"{day}일생", f_day, WHITE)
         sw, pw2 = d.textlength(str(s), font=f_sc), d.textlength("점", font=f_pt)
         sx = cx - (sw + pw2 + 2) / 2
-        d.text((sx, y + 52), str(s), font=f_sc, fill=fg)
-        d.text((sx + sw + 2, y + 88), "점", font=f_pt, fill=fg)
+        d.text((sx, y + 32), str(s), font=f_sc, fill=fg)
+        d.text((sx + sw + 2, y + 60), "점", font=f_pt, fill=fg)
 
-    ctext(d, W / 2, 1272, "백록사주", F("Bold", 34), WHITE)
+def make2(m1):
+    m2 = m1 + 1
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    f_t = F("Black", 66)
+    a, b = f"{m1}·{m2}월생", " 오늘의 운세"
+    wa, wb = d.textlength(a, font=f_t), d.textlength(b, font=f_t)
+    x0 = (W - wa - wb) / 2
+    d.text((x0, 30), a, font=f_t, fill=ACCENT)
+    d.text((x0 + wa, 30), b, font=f_t, fill=WHITE)
+    ctext(d, W / 2, 128, DATE_LINE, F("Medium", 32), GRAY)
+    lx, ly, lw, lh = 40, 184, 1000, 64
+    d.rounded_rectangle((lx, ly, lx + lw, ly + lh), 14, outline=(90, 90, 90), width=2)
+    pw = (lw - 12 - 4 * 8) / 5
+    for i, (name, _, fg, bg) in enumerate(TIERS):
+        px = lx + 6 + i * (pw + 8)
+        d.rounded_rectangle((px, ly + 7, px + pw, ly + lh - 7), 9, fill=bg)
+        ctext(d, px + pw / 2, ly + 13, name, F("Bold", 26), fg)
+    block(d, m1, 270)
+    block(d, m2, 752)
+    ctext(d, W / 2, 1278, "백록사주", ImageFont.truetype(FD + "NotoSerifCJK-Light.ttc", 36, index=1), (225, 225, 225))
     os.makedirs(OUT, exist_ok=True)
-    img.save(f"{OUT}/{D.isoformat()}_birth_{month:02d}.jpg", quality=93)
+    img.save(f"{OUT}/{D.isoformat()}_birth_{(m1 + 1) // 2:02d}.jpg", quality=93)
 
-for m in range(1, 13): make(m)
+for m in range(1, 13, 2): make2(m)
