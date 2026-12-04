@@ -45,7 +45,7 @@ CSS = """
 html,body{width:1080px;height:1350px;overflow:hidden}
 body{background:#e9e1d6;font-family:'Nanum Myeongjo','Noto Serif CJK KR',serif;color:#1f1b17;display:flex;flex-direction:column;padding:0 40px}
 .top{padding-top:28px}
-.rule{height:5px;background:#1f1b17}.thin{height:1.5px;background:#1f1b17;margin-top:5px}
+.rule{height:1.5px;background:#1f1b17}.thin{height:1px;background:#1f1b17;margin-top:4px}
 .head{display:flex;justify-content:space-between;align-items:baseline;padding:12px 4px 0}
 .brand{font-size:34px;font-weight:800;letter-spacing:6px}
 .eng{font-style:italic;font-size:19px;color:#5d554c}
@@ -97,7 +97,7 @@ def html(d, eng, title, off):
 <div class="panel"><div class="date">{d["date_line"]}</div>
 <div class="title">{title} <span>이번 주 운세</span></div>{body}
 <div class="foot">가족·친구 띠도 찾아서 보내 주세요</div></div>
-<div class="bottom"><div class="thin"></div><div class="rule" style="margin-top:5px"></div><div class="brand">도요명리</div></div>
+<div class="bottom"><div class="thin"></div><div class="rule" style="margin-top:4px"></div><div class="brand">도요명리</div></div>
 </body></html>'''
 
 
