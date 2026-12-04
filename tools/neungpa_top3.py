@@ -1,6 +1,6 @@
 """능파명리 TOP3 고정 양식 (EB 지정 2026-12-04, 레퍼런스: 끊어내야 할 인연 TOP3)
 사용: python3 neungpa_top3.py data.json OUTDIR
-data.json = {"title":..,"t2":"(2장 제목)","sub":"경자월(庚子月) · 12월 7일 ~ 1월 4일","pal":0~,"ad":"A|B|C","labs":[3개 항목명],
+data.json = {(특징형 TOP3: row에 z 대신 badge·bname·color·ylabels(2장 항목명 4개)), "title":..,"t2":"(2장 제목)","sub":"경자월(庚子月) · 12월 7일 ~ 1월 4일","pal":0~,"ad":"A|B|C","labs":[3개 항목명],
  "rows":[{"z":"午","tag":"자오충, ...","core":"...","lines":[3줄],"warn":"...","ys":[4줄(생년순)],"use":"..."} x3]}
 1장: 좌측 순위+띠 원형 배지(한자+띠 이름) | 우측 연한 칸: 근거 태그 → 형광펜 헤드라인 → 항목 3줄 → 와인 '주의'
 2장: 같은 행 구조에 생년 4줄(00년생) → 주황 '활용'. 3장: 광고(A/B/C) 배경을 포인트색으로.
@@ -35,7 +35,7 @@ def page(d,P,rows_html,title):
 .rk{{font-size:40px;font-weight:800;color:{D}}}
 .bd{{width:136px;height:136px;border-radius:50%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 0 5px rgba(255,255,255,.7) inset}}
 .bd b{{font-size:72px;font-weight:800}}.bd span{{font-size:22px;font-weight:800;margin-top:6px}}
-.rt{{flex:1;background:{BG};padding:20px 26px;display:flex;flex-direction:column;justify-content:center}}
+.rt{{flex:1;min-width:0;background:{BG};padding:20px 26px;display:flex;flex-direction:column;justify-content:center}}
 .tg{{align-self:flex-start;background:{D};color:#fff;font-size:25px;font-weight:800;padding:5px 20px;border-radius:24px;margin-bottom:12px}}
 .h{{font-size:44px;font-weight:800;line-height:1.25;margin-bottom:10px;letter-spacing:-1px;white-space:nowrap;overflow:hidden}}
 .l{{font-size:33px;font-weight:700;line-height:1.55;white-space:nowrap;overflow:hidden}}.l .k{{color:{L};margin-right:12px}}
@@ -47,9 +47,11 @@ def page(d,P,rows_html,title):
 def build(d):
     P=pal(d.get('pal',0));p1=p2=''
     for i,r in enumerate(d['rows']):
-        z=r['z'];left=f'<div class="lf"><div class="rk">{i+1}위</div><div class="bd" style="background:{COL[z]}"><b>{z}</b><span>{NM[z]}</span></div></div>'
+        z=r.get('z');bg=r.get('badge',z);bn=r.get('bname',NM.get(z,''));bc=r.get('color',COL.get(z,P[2]))
+        yl=r.get('ylabels') or [y+'년생' for y in YR[z]]
+        left=f'<div class="lf"><div class="rk">{i+1}위</div><div class="bd" style="background:{bc}"><b>{bg}</b><span>{bn}</span></div></div>'
         p1+=f'<div class="r">{left}<div class="rt"><div class="tg">{r["tag"]}</div><div class="h">{mk(r["core"])}</div>'+''.join(f'<div class="l"><span class="k">{k}</span>{mk(t)}</div>' for k,t in zip(d['labs'],r['lines']))+f'<div class="l wn"><span class="p">주의</span>{mk(r["warn"])}</div></div></div>'
-        p2+=f'<div class="r">{left}<div class="rt"><div class="tg">{r["tag"]}</div>'+''.join(f'<div class="l"><span class="k">{y}년생</span>{mk(t)}</div>' for y,t in zip(YR[z],r['ys']))+f'<div class="l us"><span class="p">활용</span>{mk(r["use"])}</div></div></div>'
+        p2+=f'<div class="r">{left}<div class="rt"><div class="tg">{r["tag"]}</div>'+''.join(f'<div class="l"><span class="k">{y}</span>{mk(t)}</div>' for y,t in zip(yl,r['ys']))+f'<div class="l us"><span class="p">활용</span>{mk(r["use"])}</div></div></div>'
     return [page(d,P,p1,d['title']),page(d,P,p2,d['t2'])]
 async def render(d,out):
     from playwright.async_api import async_playwright
