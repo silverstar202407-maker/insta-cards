@@ -13,6 +13,7 @@ data.json 형식:
 선택 키 "title"(기본 "오늘의 운세", 예: "이번 주 운세").
 글꼴: 환경변수 FONTDIR (기본 ./node_modules/@fontsource/nanum-myeongjo/files)."""
 import html
+import doyo_badges
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -46,9 +47,8 @@ body{{width:1080px;height:1920px;background:#e9e1d6;font-family:NM,'Noto Serif C
 .tg{{text-align:center;font-weight:700;font-size:25px;color:#857a6e;margin-bottom:22px}}
 .rows{{flex:1;display:flex;flex-direction:column;gap:14px}}
 .row{{flex:1;background:#f8f3ea;border-radius:8px;display:flex;align-items:center;padding:0 20px 0 16px;gap:24px}}
-.bd{{width:150px;height:186px;border-radius:6px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}}
-.bd b{{font-family:'Noto Serif CJK KR',serif;font-weight:700;font-size:84px;line-height:1}}
-.bd i{{font-style:normal;font-weight:700;font-size:24px;margin-top:10px;line-height:1}}
+.bd{{width:176px;height:176px;flex:none;margin-left:-6px}}
+.bd img{{width:100%;height:100%;object-fit:contain;display:block}}
 .tx{{flex:1;min-width:0}}
 .kk{{font-size:24px;font-weight:700;color:#857a6e;white-space:nowrap;line-height:1.45}}
 .kk u{{text-decoration:none;color:#2b2622}}
@@ -64,7 +64,7 @@ body{{width:1080px;height:1920px;background:#e9e1d6;font-family:NM,'Noto Serif C
 def page(no, name, tag, rows):
     body = ""
     for z, meta, hd, ln, us in rows:
-        body += (f"<div class='row'><div class='bd' style='background:{BC[z]}'><b>{HZ[ZHI.index(z)]}</b><i>{DDI[z]}띠</i></div>"
+        body += (f"<div class='row'>{doyo_badges.html(z)}"
                  f"<div class='tx'><div class='kk'><u>{ystr(z)}</u> · {e(meta)}</div>"
                  f"<div class='hd'>{e(hd)}</div><div class='ln'>{e(ln)}</div>"
                  f"<div class='us'><em>활용</em><span>{e(us)}</span></div></div></div>")

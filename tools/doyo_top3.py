@@ -15,6 +15,7 @@ z 는 한글 지지 한 글자(자축인묘진사오미신유술해). lines 는 
 글자가 넘치면 자동으로 줄이고 같은 종류의 줄은 모두 같은 크기로 맞춘다. 'OVERFLOW' 가 출력되면 문구를 줄여 다시 실행.
 글꼴: 환경변수 FONTDIR (기본 ./node_modules/@fontsource/nanum-myeongjo/files)."""
 import html
+import doyo_badges
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -49,6 +50,7 @@ body{{width:1080px;height:1920px;background:#e9e1d6;font-family:NM,'Noto Serif C
 .rows{{flex:1;display:flex;flex-direction:column;gap:14px}}
 .row{{flex:1;background:#f8f3ea;border-radius:8px;display:flex;align-items:center;padding:0 20px 0 16px;gap:24px}}
 .bd{{width:150px;height:186px;border-radius:6px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}}
+.bd img{{width:100%;height:100%;object-fit:contain;display:block}}
 .bd b{{font-family:'Noto Serif CJK KR',serif;font-weight:700;font-size:84px;line-height:1}}
 .bd i{{font-style:normal;font-weight:700;font-size:24px;margin-top:10px;line-height:1}}
 .tx{{flex:1;min-width:0}}
@@ -72,7 +74,7 @@ EXTRA = f"""
 .yl b{{color:{RED};font-weight:800;flex:none;width:110px}}
 .bad .yl b{{color:{WINE}}}
 .nm{{font-weight:800;font-size:40px;line-height:1.4;white-space:nowrap}}
-.hd{{font-size:46px}}.ln{{font-size:34px}}.us{{font-size:34px}}.kk{{font-size:26px}}.bd{{width:180px;height:220px}}.bd b{{font-size:100px}}.bd i{{font-size:28px}}.tx{{display:flex;flex-direction:column;gap:2px}}.hd{{font-size:48px;line-height:1.3}}.yl{{font-size:35px;line-height:1.4;gap:12px}}.yl b{{width:auto}}.us{{font-size:35px;margin-top:6px}}.us em{{width:76px;height:40px;font-size:24px}}.nm{{font-size:40px}}.rk{{width:70px;height:40px;font-size:25px}}.nm small{{font-size:25px}}.bd{{width:120px;height:170px}}.bd b{{font-size:76px}}.bd i{{font-size:24px}}.row{{padding:0 14px 0 14px;gap:18px}}.panel{{top:150px!important;bottom:110px!important;left:36px!important;right:36px!important;padding:22px 16px 16px!important}}.top,.ft{{left:36px!important;right:36px!important}}.rows{{gap:12px}}.sub{{font-size:42px}}.ti{{font-size:64px;margin:4px 0 2px}}.tg{{font-size:27px;margin-bottom:16px}}.cta{{font-size:30px}}
+.hd{{font-size:46px}}.ln{{font-size:34px}}.us{{font-size:34px}}.kk{{font-size:26px}}.bd{{width:180px;height:220px}}.bd b{{font-size:100px}}.bd i{{font-size:28px}}.tx{{display:flex;flex-direction:column;gap:2px}}.hd{{font-size:48px;line-height:1.3}}.yl{{font-size:35px;line-height:1.4;gap:12px}}.yl b{{width:auto}}.us{{font-size:35px;margin-top:6px}}.us em{{width:76px;height:40px;font-size:24px}}.nm{{font-size:40px}}.rk{{width:70px;height:40px;font-size:25px}}.nm small{{font-size:25px}}.bd{{width:170px;height:170px}}.bd b{{font-size:76px}}.bd i{{font-size:24px}}.row{{padding:0 14px 0 14px;gap:18px}}.panel{{top:150px!important;bottom:110px!important;left:36px!important;right:36px!important;padding:22px 16px 16px!important}}.top,.ft{{left:36px!important;right:36px!important}}.rows{{gap:12px}}.sub{{font-size:42px}}.ti{{font-size:64px;margin:4px 0 2px}}.tg{{font-size:27px;margin-bottom:16px}}.cta{{font-size:30px}}
 .nm small{{font-size:23px;color:#857a6e;font-weight:700;margin-left:10px}}
 """
 
@@ -90,7 +92,7 @@ def card(title, accent, tag, rows_html, eng, bad):
 <script>document.querySelectorAll('.hd,.ln,.us,.kk,.ti,.yl,.nm').forEach(el=>{{let f=parseFloat(getComputedStyle(el).fontSize);const w=el.parentElement.clientWidth;while(el.scrollWidth>w&&f>16){{f-=1;el.style.fontSize=f+'px';}}}});['.hd','.yl','.ln','.us','.kk'].forEach(c=>{{const els=[...document.querySelectorAll(c)];if(!els.length)return;const m=Math.min(...els.map(x=>parseFloat(getComputedStyle(x).fontSize)));els.forEach(x=>x.style.fontSize=m+'px')}});</script>
 </body></html>"""
 
-def badge(z): return f"<div class='bd' style='background:{BC[z]}'><b>{HZ[ZHI.index(z)]}</b><i>{DDI[z]}띠</i></div>"
+def badge(z): return doyo_badges.html(z)
 
 def top_rows(items, bad):
     h = ""
