@@ -1,6 +1,7 @@
-"""백록사주 띠별 내일의 운세 카드 2장 — 프레임 양식 (2026-12-05 시안).
+"""백록사주 띠별 내일의 운세 카드 2장 — 확정 양식 (사용자 지정 2026-12-05, 디자인 바꾸지 말 것).
+능파명리와 별개 작업: 내용은 beakrok/{T}_data.json 에 백록사주 작업이 직접 쓴다. 예시: beakrok/2026-12-05_data.json
 사용: python3 beakrok_daily.py OUTDIR DATA.json
-DATA.json 은 능파명리와 같은 neungpa/{T}_data.json (title, rows, rows2). palette 는 쓰지 않음.
+DATA.json: {"title": "2026년 12월 5일 계축일 토요일", "rows": [[지지, [[생년2자리, 풀이] x4]] x6 (子~巳)], "rows2": [... 午~亥]}
 배경: beakrok/frame/frame.png (1080x1350, 사용자 제공 프레임. 하단 '백록사주' 로고 포함).
 글자 영역: y 40 ~ 1235 (하단 로고 위). 결과 OUTDIR/1.png, 2.png. 'FIT' 줄이 나오면 그 문장을 줄인다."""
 import json, os, sys, pathlib
