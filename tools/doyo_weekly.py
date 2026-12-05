@@ -18,6 +18,7 @@ ROW = {"rel": "자축 육합", "hl": "~주다(12~16자)", "desc": "근거 한 �
 빨간 헤드라인, 남색 '좋은 날' 배지, 빨간 테두리 '조심' 배지, 패널 하단 "가족·친구 띠도 찾아서 보내 주세요", 아래 라인 + "도요명리".
 """
 import json, os, sys
+import doyo_badges
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -61,6 +62,7 @@ body{background:#e9e1d6;font-family:'Nanum Myeongjo','Noto Serif CJK KR',serif;c
 .badge{width:118px;min-width:118px;height:122px;color:#f3ede4;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .badge b{font-size:60px;font-weight:700;line-height:1;font-family:'Noto Serif CJK KR',serif}
 .badge i{font-style:normal;font-size:22px;margin-top:9px;font-weight:700}
+.badge.pt{height:118px}.badge.pt img{width:118px;height:118px;object-fit:contain;display:block}
 .info{flex:1;min-width:0;line-height:1.28}
 .yrs{font-size:22px;color:#6b6259;white-space:nowrap;overflow:hidden}
 .yrs em{font-style:normal;color:#8c8177;margin-left:8px}
@@ -87,7 +89,7 @@ def html(d, eng, title, off):
     for i in range(6):
         h, nm, el, yrs = META[off + i]; r = d["rows"][off + i]
         last = " last" if i == 5 else ""
-        body += f'''<div class="row{last}"><div class="badge" style="background:{COL[el]}"><b>{h}</b><i>{nm}</i></div>
+        body += f'''<div class="row{last}">{doyo_badges.html("자축인묘진사오미신유술해"["子丑寅卯辰巳午未申酉戌亥".index(h)], "badge pt")}
 <div class="info"><div class="yrs">{yrs}<em>· {r["rel"]}</em></div><div class="hl">{r["hl"]}</div>
 <div class="desc">{r["desc"]}</div>
 <div class="days"><span class="g">좋은 날</span>{r["good"]}<span class="b">조심</span>{r["bad"]}</div></div></div>'''
