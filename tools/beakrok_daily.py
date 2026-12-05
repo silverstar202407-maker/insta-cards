@@ -18,6 +18,10 @@ INK = "#ece4d4"      # 프레임 선과 같은 상아색
 GOLD = "#d8c7a3"
 RULE = "rgba(236,228,212,.28)"
 CELL = "rgba(236,228,212,.045)"
+YC = {  # 생년 글씨: 배지 색과 같은 계열을 밝게(검은 바탕에서 잘 보이게)
+ "子": "#94a6d0", "丑": "#e1b783", "寅": "#a2ca9a", "卯": "#9cc8a8", "辰": "#e6ca7e", "巳": "#e6977e",
+ "午": "#ed8a77", "未": "#deb586", "申": "#bfb0a5", "酉": "#dfbd85", "戌": "#d7b18d", "亥": "#94b1d0"}
+DATEC = "#e8c27a"  # 제목의 날짜 부분
 BADGE = {
  "子": ("쥐띠", "#3b4a6b"), "丑": ("소띠", "#6b5a3e"), "寅": ("호랑이띠", "#3e5f4a"),
  "卯": ("토끼띠", "#4a6a5a"), "辰": ("용띠", "#6e6238"), "巳": ("뱀띠", "#7a4a3a"),
@@ -44,7 +48,7 @@ font-family:GB,'Noto Serif CJK KR';color:{INK};position:relative;overflow:hidden
 .hz{{font-family:'Noto Serif CJK KR';font-weight:900;font-size:72px;line-height:1;margin-top:6px}}
 .nm{{font-size:17px;margin-top:2px;color:{GOLD}}}
 .yr{{width:140px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center;
-font-size:33px;line-height:1.15;padding:4px 0;color:{GOLD};border-left:1.5px solid {RULE};border-right:1.5px solid {RULE}}}
+font-size:34px;font-weight:700;line-height:1.15;padding:4px 0;color:{GOLD};border-left:1.5px solid {RULE};border-right:1.5px solid {RULE}}}
 .tx{{flex:1;min-width:0;overflow:hidden;background:{CELL};display:flex;flex-direction:column;justify-content:space-around;
 padding:4px 0 4px 22px;line-height:1.15;font-size:36px;white-space:nowrap;letter-spacing:-0.8px}}
 """
@@ -60,12 +64,17 @@ def table(rows):
             badge = f'<div class="c img"><img src="file://{img}"></div>'
         else:
             badge = f'<div class="c {STYLE}" style="background:{bg}"><div class=hz>{hz}</div><div class=nm>{nm}</div></div>'
-        out += f"""<div class=row><div class=bd>{badge}</div><div class=yr>{ys}</div><div class=tx>{tx}</div></div>"""
+        out += f"""<div class=row><div class=bd>{badge}</div><div class=yr style="color:{YC[hz]}">{ys}</div><div class=tx>{tx}</div></div>"""
     return out
+
+def title_html():
+    import re
+    m = re.match(r"(\d+년 \d+월 \d+일)(.*)", D["title"])
+    return f'<span style="color:{DATEC}">{m.group(1)}</span>{m.group(2)}' if m else D["title"]
 
 def page(rows, sub):
     return f"""<html><head><meta charset=utf-8><style>{CSS}</style></head><body>
-<div class=tt>{D['title']}</div><div class=sub>{sub}</div><div class=tb>{table(rows)}</div></body></html>"""
+<div class=tt>{title_html()}</div><div class=sub>{sub}</div><div class=tb>{table(rows)}</div></body></html>"""
 
 FIT = """()=>{for(const sp of document.querySelectorAll('.tx span')){let ls=-0.3;const n=sp.textContent.length;for(let k=0;k<3;k++){sp.style.letterSpacing=ls+'px';const r=sp.getBoundingClientRect();ls=Math.max(-2,Math.min(2,ls+(1030-r.right)/n));}sp.style.letterSpacing=ls+'px';}}"""
 CHK = """[...document.querySelectorAll('.tx span')].map(e=>[Math.round(e.getBoundingClientRect().right),e.textContent]).filter(x=>x[0]>1050)"""
