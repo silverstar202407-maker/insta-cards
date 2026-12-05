@@ -9,6 +9,8 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 F = os.environ.get("FONTDIR", str(ROOT / "tools" / "fonts"))
 FRAME = ROOT / "beakrok" / "frame" / "frame.png"
+BADGES = ROOT / "beakrok" / "frame" / "badges"   # 子.png ~ 亥.png 가 있으면 그 이미지를 배지로 씀
+STYLE = os.environ.get("BADGE", "fill")           # fill(색 채운 둥근 네모) | line(금색 테두리만)
 OUT, DATA = sys.argv[1], sys.argv[2]
 D = json.load(open(DATA, encoding="utf-8"))
 
@@ -17,10 +19,10 @@ GOLD = "#d8c7a3"
 RULE = "rgba(236,228,212,.28)"
 CELL = "rgba(236,228,212,.045)"
 BADGE = {
- "子": ("쥐띠", "#4b3a6e"), "丑": ("소띠", "#5b4a7e"), "寅": ("호랑이띠", "#2f6a4d"),
- "卯": ("토끼띠", "#35577e"), "辰": ("용띠", "#7a6a2a"), "巳": ("뱀띠", "#3f4c7a"),
- "午": ("말띠", "#8a3a2a"), "未": ("양띠", "#3a466e"), "申": ("원숭이띠", "#5e4a86"),
- "酉": ("닭띠", "#86702e"), "戌": ("개띠", "#34437a"), "亥": ("돼지띠", "#6e3048"),
+ "子": ("쥐띠", "#3b4a6b"), "丑": ("소띠", "#6b5a3e"), "寅": ("호랑이띠", "#3e5f4a"),
+ "卯": ("토끼띠", "#4a6a5a"), "辰": ("용띠", "#6e6238"), "巳": ("뱀띠", "#7a4a3a"),
+ "午": ("말띠", "#8a3e33"), "未": ("양띠", "#7a6648"), "申": ("원숭이띠", "#6a6a6a"),
+ "酉": ("닭띠", "#857550"), "戌": ("개띠", "#5e5040"), "亥": ("돼지띠", "#34465e"),
 }
 
 CSS = f"""
@@ -34,8 +36,11 @@ font-family:GB,'Noto Serif CJK KR';color:{INK};position:relative;overflow:hidden
 .tb{{position:absolute;top:172px;left:22px;right:22px;height:1062px;border-top:1.5px solid {RULE}}}
 .row{{display:flex;height:177px;border-bottom:1.5px solid {RULE}}}
 .bd{{width:150px;flex-shrink:0;display:flex;align-items:center;justify-content:center}}
-.c{{width:134px;height:134px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-color:{INK};border:2px solid {GOLD};box-shadow:0 0 0 5px rgba(216,199,163,.18), inset 0 0 18px rgba(0,0,0,.45)}}
+.c{{width:128px;height:128px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:{INK}}}
+.c.fill{{border:none}}
+.c.line{{border:2px solid {GOLD};background:transparent!important}}
+.c.img{{background:none!important;border:none;padding:0}}
+.c.img img{{width:128px;height:128px;object-fit:contain;display:block}}
 .hz{{font-family:'Noto Serif CJK KR';font-weight:900;font-size:72px;line-height:1;margin-top:6px}}
 .nm{{font-size:17px;margin-top:2px;color:{GOLD}}}
 .yr{{width:140px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center;
@@ -50,8 +55,12 @@ def table(rows):
         nm, bg = BADGE[hz]
         ys = "".join(f"<div>{y}년생</div>" for y, _ in yrs)
         tx = "".join(f"<div><span>{t}</span></div>" for _, t in yrs)
-        out += f"""<div class=row><div class=bd><div class=c style="background:radial-gradient(circle at 35% 30%,{bg},#141414 95%)">
-<div class=hz>{hz}</div><div class=nm>{nm}</div></div></div><div class=yr>{ys}</div><div class=tx>{tx}</div></div>"""
+        img = BADGES / f"{hz}.png"
+        if img.exists():
+            badge = f'<div class="c img"><img src="file://{img}"></div>'
+        else:
+            badge = f'<div class="c {STYLE}" style="background:{bg}"><div class=hz>{hz}</div><div class=nm>{nm}</div></div>'
+        out += f"""<div class=row><div class=bd>{badge}</div><div class=yr>{ys}</div><div class=tx>{tx}</div></div>"""
     return out
 
 def page(rows, sub):
