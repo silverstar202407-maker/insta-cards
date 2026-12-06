@@ -443,5 +443,20 @@
     ]
    ]
   }
- ]
+ ],
+ "images": {
+  "cover": "img/cover.png",
+  "info": "img/info.png",
+  "p1": "img/p1.png",
+  "p2": "img/p2.png",
+  "p3": "img/p3.png",
+  "p4": "img/p4.png"
+ },
+ "positions": {
+  "info": "center 50%",
+  "p1": "center 55%",
+  "p2": "center 30%",
+  "p3": "center 34%",
+  "p4": "center 55%"
+ }
 }
