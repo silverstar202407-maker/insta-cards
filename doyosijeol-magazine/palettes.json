@@ -1,15 +1,72 @@
 {
  "설명": "도요시절 매거진 오늘의 운세 테마 색. 매일 order 에서 last 다음 색을 쓰고 last 를 갱신한다(사용자 지정 2026-12-05: 테마 색은 그때그때 바꿔 줘).",
- "order": ["teal_orange", "wine_rose", "pine_amber", "navy_rose", "redbean_gold", "plum_gold", "ink_coral", "indigo_peach"],
+ "order": [
+  "teal_orange",
+  "wine_rose",
+  "pine_amber",
+  "navy_rose",
+  "redbean_gold",
+  "plum_gold",
+  "ink_coral",
+  "indigo_peach"
+ ],
  "palettes": {
-  "teal_orange":  {"pri": "#1d6470", "dark": "#123f47", "acc": "#e08a3c", "chip": "#e0eef0", "hl": "#f6d98a"},
-  "wine_rose":    {"pri": "#7a1f3d", "dark": "#4e1027", "acc": "#d4677f", "chip": "#f5e0e6", "hl": "#f8c9d4"},
-  "pine_amber":   {"pri": "#1e5a4c", "dark": "#123a31", "acc": "#c7802a", "chip": "#e2efe9", "hl": "#f6d98a"},
-  "navy_rose":    {"pri": "#2a3a66", "dark": "#16203d", "acc": "#c9496b", "chip": "#e4e8f3", "hl": "#f6d98a"},
-  "redbean_gold": {"pri": "#8b2f2a", "dark": "#5c1d1a", "acc": "#c9962a", "chip": "#f3e3de", "hl": "#f6d98a"},
-  "plum_gold":    {"pri": "#5a2d6b", "dark": "#371a42", "acc": "#c08a2e", "chip": "#ece2f1", "hl": "#f6d98a"},
-  "ink_coral":    {"pri": "#2b2b30", "dark": "#141417", "acc": "#d9653f", "chip": "#e8e6e3", "hl": "#f6d98a"},
-  "indigo_peach": {"pri": "#33408a", "dark": "#1f2757", "acc": "#e07a5f", "chip": "#e3e6f5", "hl": "#f8d3c2"}
+  "teal_orange": {
+   "pri": "#1d6470",
+   "dark": "#123f47",
+   "acc": "#e08a3c",
+   "chip": "#e0eef0",
+   "hl": "#f6d98a"
+  },
+  "wine_rose": {
+   "pri": "#7a1f3d",
+   "dark": "#4e1027",
+   "acc": "#d4677f",
+   "chip": "#f5e0e6",
+   "hl": "#f8c9d4"
+  },
+  "pine_amber": {
+   "pri": "#1e5a4c",
+   "dark": "#123a31",
+   "acc": "#c7802a",
+   "chip": "#e2efe9",
+   "hl": "#f6d98a"
+  },
+  "navy_rose": {
+   "pri": "#2a3a66",
+   "dark": "#16203d",
+   "acc": "#c9496b",
+   "chip": "#e4e8f3",
+   "hl": "#f6d98a"
+  },
+  "redbean_gold": {
+   "pri": "#8b2f2a",
+   "dark": "#5c1d1a",
+   "acc": "#c9962a",
+   "chip": "#f3e3de",
+   "hl": "#f6d98a"
+  },
+  "plum_gold": {
+   "pri": "#5a2d6b",
+   "dark": "#371a42",
+   "acc": "#c08a2e",
+   "chip": "#ece2f1",
+   "hl": "#f6d98a"
+  },
+  "ink_coral": {
+   "pri": "#2b2b30",
+   "dark": "#141417",
+   "acc": "#d9653f",
+   "chip": "#e8e6e3",
+   "hl": "#f6d98a"
+  },
+  "indigo_peach": {
+   "pri": "#33408a",
+   "dark": "#1f2757",
+   "acc": "#e07a5f",
+   "chip": "#e3e6f5",
+   "hl": "#f8d3c2"
+  }
  },
- "last": "teal_orange"
+ "last": "wine_rose"
 }
