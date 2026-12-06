@@ -17,7 +17,7 @@ body{{margin:0;width:1080px;height:1350px;font-family:'Nanum Myeongjo';color:#ff
 .kk{{margin-top:16px;font-size:28px;font-weight:700;color:#e9dfc8}}.kk b{{color:{G}}}
 .t1{{margin-top:8px;font-size:58px;font-weight:800;letter-spacing:-1px;line-height:1.15}}.t2{{font-size:64px;font-weight:800;color:{G};letter-spacing:-1px;line-height:1.2}}
 .sb{{margin-top:8px;font-size:27px;font-weight:700;color:#ddd5e6}}
-.card{{margin-top:22px;width:690px;background:#fbf8f1;border-radius:20px;padding:16px 18px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-1.2deg);position:relative}}
+.card{{margin-top:22px;width:690px;background:#fbf8f1;border-radius:20px;padding:16px 18px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);position:relative}}
 .card .hd{{display:flex;justify-content:space-between;align-items:center;color:#5a4a3a;font-size:25px;font-weight:800;padding:0 6px 10px;border-bottom:1px solid #e6dfcf;margin-bottom:10px}}
 .card .hd span{{background:{acc};color:#fff;font-size:20px;padding:3px 12px;border-radius:14px}}
 .card img{{width:100%;display:block;border-radius:6px}}
