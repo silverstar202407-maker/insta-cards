@@ -87,7 +87,12 @@ async def render(d, out):
     sys.path.insert(0, os.path.join(HERE, '..', 'neungpa-extra', '_ads'))
     from recolor import recolor, point_color
     from PIL import Image
-    recolor(point_color(f'{out}/01.png'), f'{out}/{n+1:02d}.png', os.path.join(HERE, '..', 'neungpa-extra', '_ads', f'ad{d.get("ad","A")}.png'))
-    for k in range(1, n+2): Image.open(f'{out}/{k:02d}.png').convert('RGB').save(f'{out}/{k:02d}.jpg', quality=93)
+    sys.path.insert(0, HERE)
+    if d.get('ad') == 'D':
+        import neungpa_ad_cal
+        await neungpa_ad_cal.main(P[0], f'{out}/{n+1:02d}.jpg')
+    else:
+        recolor(point_color(f'{out}/01.png'), f'{out}/{n+1:02d}.png', os.path.join(HERE, '..', 'neungpa-extra', '_ads', f'ad{d.get("ad","A")}.png'))
+    for k in range(1, n+2 if d.get('ad')!='D' else n+1): Image.open(f'{out}/{k:02d}.png').convert('RGB').save(f'{out}/{k:02d}.jpg', quality=93)
 if __name__ == '__main__':
     asyncio.run(render(json.load(open(sys.argv[1])), sys.argv[2]))
