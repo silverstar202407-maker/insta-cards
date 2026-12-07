@@ -453,10 +453,11 @@
   "p4": "img/p4.png"
  },
  "positions": {
-  "info": "center 12%",
-  "p1": "center 50%",
+  "info": "center 0%",
+  "p1": "center 58%",
   "p2": "center 12%",
-  "p3": "center 40%",
-  "p4": "center 30%"
+  "p3": "center 47%",
+  "p4": "center 30%",
+  "p5": "center 20%"
  }
 }
