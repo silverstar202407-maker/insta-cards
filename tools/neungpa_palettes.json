@@ -1,9 +1,1 @@
-{"order": ["장미", "청자", "쪽빛", "금갈", "등꽃", "단풍"],
- "palettes": {
-  "장미": ["#c48a8f", "#f9eeee", "#a8505b", "#efd9da", "#f4ecec", "#f7eded"],
-  "청자": ["#7fa89a", "#eef6f2", "#3f7f6e", "#d6e8e0", "#e9f2ee", "#eef5f1"],
-  "쪽빛": ["#6f8fb8", "#eef3f9", "#2f5a8c", "#d8e3f0", "#e8eef6", "#eef3f8"],
-  "금갈": ["#c0a06a", "#faf3e6", "#9a6a2a", "#eee2cc", "#f5efe4", "#f7f1e6"],
-  "등꽃": ["#9a86b8", "#f3eff8", "#6a4f94", "#e2d9ee", "#efeaf5", "#f2eef7"],
-  "단풍": ["#c98a62", "#fbf0e9", "#a4502a", "#f0dccf", "#f6ece5", "#f8efe9"]},
- "last": "금갈"}
+{"order": ["장미", "청자", "쪽빛", "금갈", "등꽃", "단풍"], "palettes": {"장미": ["#c48a8f", "#f9eeee", "#a8505b", "#efd9da", "#f4ecec", "#f7eded"], "청자": ["#7fa89a", "#eef6f2", "#3f7f6e", "#d6e8e0", "#e9f2ee", "#eef5f1"], "쪽빛": ["#6f8fb8", "#eef3f9", "#2f5a8c", "#d8e3f0", "#e8eef6", "#eef3f8"], "금갈": ["#c0a06a", "#faf3e6", "#9a6a2a", "#eee2cc", "#f5efe4", "#f7f1e6"], "등꽃": ["#9a86b8", "#f3eff8", "#6a4f94", "#e2d9ee", "#efeaf5", "#f2eef7"], "단풍": ["#c98a62", "#fbf0e9", "#a4502a", "#f0dccf", "#f6ece5", "#f8efe9"]}, "last": "등꽃"}
