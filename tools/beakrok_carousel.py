@@ -16,7 +16,8 @@ DATA.json 형식:
  "tti": [["토끼띠", "75 · 87 · 99", "은근히 스며들어 잔상이 남는다"], ...6줄],
  "foot": "이런 사람은 떠난 쪽이 먼저 후회한다"
 }
-선택: "theme": "gold"(기본) | "jade"(청록) — 포인트 색.
+선택: "theme": "auto"(기본, 날짜별 순환 gold→jade→rose→sky→plum, OUTDIR 이름의 YYYY-MM-DD 기준) | 고정 테마 이름.
+03.jpg(상담후기)도 같은 포인트 색으로 바뀐다.
 글이 칸을 넘치면 OVERFLOW 를 출력하고 종료 코드 1. 디자인(색·글꼴·배치)은 바꾸지 말 것.
 글꼴: Noto Sans CJK KR (apt-get install -y fonts-noto-cjk).
 """
@@ -35,8 +36,35 @@ SHIFT = -30
 THEMES = {
  'gold': dict(GOLD=(226, 190, 112), HI=(214, 172, 92, 95), LAB=(214, 180, 104), PILL=(222, 186, 108), PILL_O=(246, 226, 176), PILL_I=(196, 158, 84), HEAD=(112, 72, 18), LINE=(206, 172, 104), YRS=(130, 104, 70), CO=(214, 184, 118, 245), CI=(226, 204, 150, 170), EMPH=(24, 18, 10)),
  'jade': dict(GOLD=(122, 206, 192), HI=(64, 160, 146, 105), LAB=(110, 192, 178), PILL=(112, 196, 182), PILL_O=(196, 238, 230), PILL_I=(62, 146, 132), HEAD=(18, 92, 84), LINE=(104, 178, 166), YRS=(62, 118, 110), CO=(120, 190, 178, 245), CI=(170, 220, 210, 170), EMPH=(8, 40, 36)),
+ 'rose': dict(GOLD=(232, 150, 160), HI=(190, 92, 108, 105), LAB=(220, 138, 150), PILL=(226, 146, 158), PILL_O=(248, 214, 220), PILL_I=(168, 84, 100), HEAD=(122, 34, 52), LINE=(208, 138, 150), YRS=(140, 78, 90), CO=(214, 150, 160, 245), CI=(238, 196, 204, 170), EMPH=(56, 12, 22)),
+ 'sky': dict(GOLD=(140, 184, 236), HI=(78, 124, 196, 105), LAB=(130, 172, 226), PILL=(136, 178, 230), PILL_O=(206, 224, 248), PILL_I=(70, 110, 176), HEAD=(24, 62, 120), LINE=(130, 166, 214), YRS=(70, 96, 140), CO=(140, 172, 216, 245), CI=(192, 210, 236, 170), EMPH=(10, 28, 60)),
+ 'plum': dict(GOLD=(196, 164, 228), HI=(130, 96, 180, 105), LAB=(184, 152, 220), PILL=(188, 158, 224), PILL_O=(228, 214, 246), PILL_I=(118, 86, 164), HEAD=(70, 38, 112), LINE=(172, 146, 206), YRS=(104, 84, 132), CO=(176, 152, 210, 245), CI=(214, 200, 236, 170), EMPH=(32, 14, 56)),
 }
+ORDER = ['gold', 'jade', 'rose', 'sky', 'plum']
 T = THEMES['gold']
+
+
+def theme_for(name, outdir):
+    if name != 'auto':
+        return name
+    import datetime, re
+    m = re.search(r'(\d{4})-(\d{2})-(\d{2})', os.path.abspath(outdir))
+    d = datetime.date(*map(int, m.groups())) if m else datetime.date.today()
+    return ORDER[(d - datetime.date(2026, 12, 9)).days % len(ORDER)]
+
+
+def review_page(name, out):
+    im = Image.open(os.path.join(ASSETS, 'review.jpg')).convert('RGB')
+    if name != 'gold':
+        import colorsys
+        hsv = np.array(im.convert('HSV')).astype(np.float32)
+        r, g, b = [v / 255 for v in THEMES[name]['GOLD']]
+        th, ts, tv = colorsys.rgb_to_hsv(r, g, b)
+        mask = (hsv[..., 1] > 50) & (hsv[..., 2] > 40)
+        hsv[..., 0][mask] = th * 255
+        hsv[..., 1][mask] = np.clip(hsv[..., 1][mask] * (0.55 + ts), 0, 255)
+        im = Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')
+    im.save(out, quality=93)
 _fc = {}
 BAD = []
 
@@ -169,9 +197,11 @@ def page2(d, out):
 
 if __name__ == '__main__':
     d = json.load(open(sys.argv[1])); o = sys.argv[2]; os.makedirs(o, exist_ok=True)
-    T.update(THEMES[d.get('theme', 'gold')])
+    tn = theme_for(d.get('theme', 'auto'), o)
+    T.update(THEMES[tn])
     page1(d, os.path.join(o, '01.jpg')); page2(d, os.path.join(o, '02.jpg'))
-    Image.open(os.path.join(ASSETS, 'review.jpg')).save(os.path.join(o, '03.jpg'), quality=93)
+    review_page(tn, os.path.join(o, '03.jpg'))
+    print('theme', tn)
     if BAD:
         print('OVERFLOW:', *BAD, sep='\n  '); sys.exit(1)
     print('ok')
