@@ -1,0 +1,13 @@
+{
+ "설명": "백록사주 띠별 한 장 카드 시리즈 순서. 매일 09:00·14:00 에 앞에서부터 아직 안 올린 카드를 한 장씩 게시. 다 쓰면 다음 기점(절기·월초) 시리즈를 새로 만들어 끝에 추가.",
+ "series": [
+  {"dir": "beakrok-extra/tti2027", "label": "2027년", "theme": "gold", "basis": "2027 정미년 신년운"}
+ ],
+ "upcoming_basis": [
+  {"dir": "beakrok-extra/ttcard/2026-12-dongji", "label": "동지부터", "basis": "2026-12-22 동지(경자월 한가운데, 일양시생) 이후 띠별 흐름"},
+  {"dir": "beakrok-extra/ttcard/2027-01", "label": "1월 운세", "basis": "2027-01-05 소한부터 신축월(辛丑月)"},
+  {"dir": "beakrok-extra/ttcard/2027-02", "label": "2월 운세", "basis": "2027-02-04 입춘부터 정미년 임인월(壬寅月), 설날 2027-02-06"},
+  {"dir": "beakrok-extra/ttcard/2027-03", "label": "3월 운세", "basis": "2027-03-06 경칩부터 계묘월(癸卯月)"},
+  {"dir": "beakrok-extra/ttcard/2027-04", "label": "4월 운세", "basis": "2027-04-05 청명부터 갑진월(甲辰月)"}
+ ]
+}
