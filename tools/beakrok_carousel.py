@@ -17,7 +17,7 @@ DATA.json 형식:
  "foot": "이런 사람은 떠난 쪽이 먼저 후회한다"
 }
 선택: "theme": "auto"(기본, 날짜별 순환 gold→jade→rose→sky→plum, OUTDIR 이름의 YYYY-MM-DD 기준) | 고정 테마 이름.
-03.jpg(상담후기)도 같은 포인트 색으로 바뀐다.
+03.jpg 는 상담후기 원본의 채도를 크게 낮춘 고정 이미지(테마와 무관).
 글이 칸을 넘치면 OVERFLOW 를 출력하고 종료 코드 1. 디자인(색·글꼴·배치)은 바꾸지 말 것.
 글꼴: Noto Sans CJK KR (apt-get install -y fonts-noto-cjk).
 """
@@ -54,19 +54,10 @@ def theme_for(name, outdir):
 
 
 def review_page(name, out):
+    """마지막 장: 상담후기 원본을 채도만 크게 낮춰 사용(사용자 지정 2026-12-09, 테마와 무관)."""
+    from PIL import ImageEnhance
     im = Image.open(os.path.join(ASSETS, 'review.jpg')).convert('RGB')
-    if name != 'gold':
-        import colorsys
-        hsv = np.array(im.convert('HSV')).astype(np.float32)
-        r, g, b = [v / 255 for v in THEMES[name]['GOLD']]
-        th, ts, tv = colorsys.rgb_to_hsv(r, g, b)
-        mask = (hsv[..., 1] > 50) & (hsv[..., 2] > 40)
-        hsv[..., 0][mask] = th * 255
-        hsv[..., 1][mask] = np.clip(hsv[..., 1][mask] * (0.55 + ts), 0, 255)
-        im = Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')
-    im.save(out, quality=93)
-_fc = {}
-BAD = []
+    ImageEnhance.Color(im).enhance(0.2).save(out, quality=93)
 
 
 def font(k, size):
