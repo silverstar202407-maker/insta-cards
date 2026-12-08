@@ -60,6 +60,10 @@ def review_page(name, out):
     ImageEnhance.Color(im).enhance(0.2).save(out, quality=93)
 
 
+_fc = {}
+BAD = []
+
+
 def font(k, size):
     key = (k, size)
     if key not in _fc:
