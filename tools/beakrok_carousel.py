@@ -16,6 +16,7 @@ DATA.json 형식:
  "tti": [["토끼띠", "75 · 87 · 99", "은근히 스며들어 잔상이 남는다"], ...6줄],
  "foot": "이런 사람은 떠난 쪽이 먼저 후회한다"
 }
+선택: "theme": "gold"(기본) | "jade"(청록) — 포인트 색.
 글이 칸을 넘치면 OVERFLOW 를 출력하고 종료 코드 1. 디자인(색·글꼴·배치)은 바꾸지 말 것.
 글꼴: Noto Sans CJK KR (apt-get install -y fonts-noto-cjk).
 """
@@ -31,6 +32,11 @@ FILES = {'R': 'NotoSansCJK-Regular.ttc', 'M': 'NotoSansCJK-Medium.ttc', 'B': 'No
 CREAM = (246, 238, 222); GOLD = (226, 190, 112); HEAD = (112, 72, 18); BODY = (44, 33, 22)
 SUBC = (214, 200, 172); LINE = (206, 172, 104)
 SHIFT = -30
+THEMES = {
+ 'gold': dict(GOLD=(226, 190, 112), HI=(214, 172, 92, 95), LAB=(214, 180, 104), PILL=(222, 186, 108), PILL_O=(246, 226, 176), PILL_I=(196, 158, 84), HEAD=(112, 72, 18), LINE=(206, 172, 104), YRS=(130, 104, 70), CO=(214, 184, 118, 245), CI=(226, 204, 150, 170), EMPH=(24, 18, 10)),
+ 'jade': dict(GOLD=(122, 206, 192), HI=(64, 160, 146, 105), LAB=(110, 192, 178), PILL=(112, 196, 182), PILL_O=(196, 238, 230), PILL_I=(62, 146, 132), HEAD=(18, 92, 84), LINE=(104, 178, 166), YRS=(62, 118, 110), CO=(120, 190, 178, 245), CI=(170, 220, 210, 170), EMPH=(8, 40, 36)),
+}
+T = THEMES['gold']
 _fc = {}
 BAD = []
 
@@ -85,23 +91,23 @@ def title(c, s, top=172):
     for p, k in parts:
         w = f.getlength(p) / S
         if k:
-            c.rr((x - 6, base - size * 0.36, x + w + 6, base + 6), 4, fill=(214, 172, 92, 95))
+            c.rr((x - 6, base - size * 0.36, x + w + 6, base + 6), 4, fill=T['HI'])
         x += w
     x = 540 - total / 2
     for p, k in parts:
-        c.d.text((x * S, base * S), p, font=f, fill=GOLD if k else CREAM, anchor='ls')
+        c.d.text((x * S, base * S), p, font=f, fill=T['GOLD'] if k else CREAM, anchor='ls')
         x += f.getlength(p) / S
 
 
 def card(c, b):
-    c.rr(b, 24, fill=(253, 249, 238, 238), outline=(214, 184, 118, 245), width=2)
-    c.rr((b[0] + 7, b[1] + 7, b[2] - 7, b[3] - 7), 19, outline=(226, 204, 150, 170), width=1)
+    c.rr(b, 24, fill=(253, 249, 238, 238), outline=T['CO'], width=2)
+    c.rr((b[0] + 7, b[1] + 7, b[2] - 7, b[3] - 7), 19, outline=T['CI'], width=1)
 
 
 def label(c, s, y):
     w = c.tw(s, 'B', 26) + 44
-    c.rr((70, y, 70 + w, y + 44), 22, fill=(214, 180, 104))
-    c.t(70 + w / 2, y + 22, s, 'B', 26, (24, 18, 10), 'mm')
+    c.rr((70, y, 70 + w, y + 44), 22, fill=T['LAB'])
+    c.t(70 + w / 2, y + 22, s, 'B', 26, T['EMPH'], 'mm')
     return y + 56
 
 
@@ -111,12 +117,12 @@ COMMENT = '댓글에 생년월일시와 고민을 남겨주시면 사주를 풀�
 def finish(c, out):
     sh = Image.new('RGBA', c.im.size, (0, 0, 0, 0)); sh.paste(c.im, (0, SHIFT * S)); c.im = sh; c.d = ImageDraw.Draw(c.im)
     x0, y0, x1, y1 = 92, 1088, 988, 1172
-    c.rr((x0, y0, x1, y1), 42, fill=(222, 186, 108), outline=(246, 226, 176), width=2)
-    c.rr((x0 + 7, y0 + 7, x1 - 7, y1 - 7), 36, outline=(196, 158, 84), width=1.2)
+    c.rr((x0, y0, x1, y1), 42, fill=T['PILL'], outline=T['PILL_O'], width=2)
+    c.rr((x0 + 7, y0 + 7, x1 - 7, y1 - 7), 36, outline=T['PILL_I'], width=1.2)
     size = 33
     while c.tw(COMMENT, 'B', size) > (x1 - x0) - 76:
         size -= 1
-    c.t(540, (y0 + y1) / 2 + 1, COMMENT, 'B', size, (30, 20, 8), 'mm')
+    c.t(540, (y0 + y1) / 2 + 1, COMMENT, 'B', size, T['EMPH'], 'mm')
     img = Image.open(os.path.join(ASSETS, 'frame.png')).convert('RGBA')
     img.alpha_composite(c.im.resize((W, H), Image.LANCZOS))
     img.convert('RGB').save(out, quality=93)
@@ -131,15 +137,15 @@ def page1(d, out):
     card(c, (70, y, 1010, y + h))
     for i, s in enumerate(d['num']):
         cy = y + 17 + lh * i + lh / 2
-        c.t(112, cy, str(i + 1), 'B', 31, HEAD, 'mm')
+        c.t(112, cy, str(i + 1), 'B', 31, T['HEAD'], 'mm')
         c.t(146, cy, s, 'R', 30, BODY, 'lm', maxw=830)
     y += h + 26
     y = label(c, d['label_kv'], y)
     card(c, (70, y, 1010, y + h))
-    c.line((262, y + 24), (262, y + h - 24), LINE)
+    c.line((262, y + 24), (262, y + h - 24), T['LINE'])
     for i, (k, v) in enumerate(d['kv']):
         cy = y + 17 + lh * i + lh / 2
-        c.t(166, cy, k, 'B', 30, HEAD, 'mm', maxw=170)
+        c.t(166, cy, k, 'B', 30, T['HEAD'], 'mm', maxw=170)
         c.t(290, cy, v, 'R', 30, BODY, 'lm', maxw=690)
     finish(c, out)
 
@@ -152,17 +158,18 @@ def page2(d, out):
     for name, yrs, txt in d['tti']:
         card(c, (70, y, 1010, y + h))
         cy = y + h / 2
-        c.t(176, cy - 16, name, 'B', 32, HEAD, 'mm', maxw=190)
-        c.t(176, cy + 22, yrs + '년생', 'R', 21, (130, 104, 70), 'mm', maxw=200)
-        c.line((290, y + 22), (290, y + h - 22), LINE)
+        c.t(176, cy - 16, name, 'B', 32, T['HEAD'], 'mm', maxw=190)
+        c.t(176, cy + 22, yrs + '년생', 'R', 21, T['YRS'], 'mm', maxw=200)
+        c.line((290, y + 22), (290, y + h - 22), T['LINE'])
         c.t(320, cy, txt, 'R', 31, BODY, 'lm', maxw=660)
         y += h + 12
-    c.t(540, y + 18, d['foot'], 'B', 34, GOLD, 'ma', maxw=900)
+    c.t(540, y + 18, d['foot'], 'B', 34, T['GOLD'], 'ma', maxw=900)
     finish(c, out)
 
 
 if __name__ == '__main__':
     d = json.load(open(sys.argv[1])); o = sys.argv[2]; os.makedirs(o, exist_ok=True)
+    T.update(THEMES[d.get('theme', 'gold')])
     page1(d, os.path.join(o, '01.jpg')); page2(d, os.path.join(o, '02.jpg'))
     Image.open(os.path.join(ASSETS, 'review.jpg')).save(os.path.join(o, '03.jpg'), quality=93)
     if BAD:
