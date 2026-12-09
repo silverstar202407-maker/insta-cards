@@ -6,6 +6,8 @@ data.json = {(특징형 TOP3: row에 z 대신 badge·bname·color·ylabels(2장 
 2장: 같은 행 구조에 생년 4줄(00년생) → 주황 '활용'. 3장: 광고(A/B/C) 배경을 포인트색으로.
 """
 import sys,json,os,asyncio,colorsys,math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from neungpa_footer import foot
 COL={'子':'#7d77ad','丑':'#5b4a7a','寅':'#4f8f86','卯':'#7fa3c8','辰':'#c9a23c','巳':'#5c7394','午':'#d0563a','未':'#3c4473','申':'#8a6aa8','酉':'#e0b93f','戌':'#3e4a80','亥':'#8c3f5c'}
 NM={'子':'쥐띠','丑':'소띠','寅':'호랑이띠','卯':'토끼띠','辰':'용띠','巳':'뱀띠','午':'말띠','未':'양띠','申':'원숭이띠','酉':'닭띠','戌':'개띠','亥':'돼지띠'}
 YR={'子':['60','72','84','96'],'丑':['61','73','85','97'],'寅':['62','74','86','98'],'卯':['63','75','87','99'],'辰':['64','76','88','00'],'巳':['65','77','89','01'],'午':['66','78','90','02'],'未':['67','79','91','03'],'申':['68','80','92','04'],'酉':['69','81','93','05'],'戌':['70','82','94','06'],'亥':['71','83','95','07']}
@@ -35,7 +37,7 @@ def page(d,P,rows_html,title):
 .rk{{font-size:40px;font-weight:800;color:{D}}}
 .bd{{width:136px;height:136px;border-radius:50%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 0 5px rgba(255,255,255,.7) inset}}
 .bd b{{font-size:72px;font-weight:800}}.bd span{{font-size:22px;font-weight:800;margin-top:6px}}
-.rt{{flex:1;min-width:0;background:{BG};padding:20px 26px;display:flex;flex-direction:column;justify-content:center}}
+.rt{{flex:1;min-width:0;background:{BG};padding:10px 26px;display:flex;flex-direction:column;justify-content:center}}
 .tg{{align-self:flex-start;background:{D};color:#fff;font-size:25px;font-weight:800;padding:5px 20px;border-radius:24px;margin-bottom:12px}}
 .h{{font-size:44px;font-weight:800;line-height:1.25;margin-bottom:10px;letter-spacing:-1px;white-space:nowrap;overflow:hidden}}
 .l{{font-size:33px;font-weight:700;line-height:1.55;white-space:nowrap;overflow:hidden}}.l .k{{color:{L};margin-right:12px}}
@@ -43,7 +45,7 @@ def page(d,P,rows_html,title):
 .p{{display:inline-block;color:#fff;font-size:26px;font-weight:800;padding:2px 12px;border-radius:5px;margin-right:12px;vertical-align:4px}}
 .wn .p{{background:#8a3442}}.us .p{{background:#c0843c}}"""
     js="""<script>document.fonts.ready.then(()=>document.querySelectorAll('.tt,.h,.l').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>18){s-=1;e.style.fontSize=s+'px'}}))</script>"""
-    return f'<html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>{css}</style></head><body><div class="w"><div class="lb">능파명리</div><div class="tt" style="font-size:60px">{title}</div><div class="sb">{d["sub"]}</div><div class="tb">{rows_html}</div></div>{js}</body></html>'
+    return f'<html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>{css}</style></head><body><div class="w"><div class="lb">능파명리</div><div class="tt" style="font-size:60px">{title}</div><div class="sb">{d["sub"]}</div><div class="tb">{rows_html}</div>{foot(L)}</div>{js}</body></html>'
 def build(d):
     P=pal(d.get('pal',0));p1=p2=''
     for i,r in enumerate(d['rows']):

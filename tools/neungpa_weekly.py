@@ -7,6 +7,8 @@ data.json = {"week":"12월 둘째 주","kind":"운세","range":"12월 7일(월) 
 1,2장: 띠별(별점+헤드라인, 한 줄, 좋은 날/조심)  3,4장: 생년별(형광펜)  5장: 광고(포인트색 재색칠)
 """
 import sys, json, os, asyncio, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from neungpa_footer import foot
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.environ.get('NM_CSS', 'file:///home/claude/fonts/node_modules/@fontsource/nanum-myeongjo/index.css')
 COL = {'子':'#7b74ad','丑':'#55467a','寅':'#4f8f84','卯':'#86a8d2','辰':'#c9a540','巳':'#5a6d92','午':'#c9583d','未':'#3c4675','申':'#8a6cb0','酉':'#dcb84a','戌':'#3d4a82','亥':'#7f3d5c'}
@@ -45,7 +47,7 @@ def page(d, P, body, t2, half):
     js = """<script>document.fonts.ready.then(()=>document.querySelectorAll('.tt,.h,.d,.t,.y').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>16){s-=1;e.style.fontSize=s+'px'}}))</script>"""
     return (f'<html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>{css}</style></head><body><div class="w">'
             f'<div class="lb">능파명리</div><div class="tt">{d["week"]} <em>{t2}</em></div><div class="sb">{d["range"]} {half}/2</div>'
-            f'<div class="tb">{body}</div></div>{js}</body></html>')
+            f'<div class="tb">{body}</div>{foot(L)}</div>{js}</body></html>')
 def badge(z): return f'<div class="bd" style="background:{COL[z]}"><b>{z}</b><span>{NM[z]}</span></div>'
 def build(d):
     P = PAL[d.get('pal', 'blue')]; out = []

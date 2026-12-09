@@ -6,6 +6,8 @@ data.json = {"pal":"blue|purple|...","ad":"A|B|C",
            "rows":[{"badge":"安","sub":"(배지 아래 작은 글, 선택)","tag":"(헤드 앞 진한 pill, 선택)","h":"헤드","b":"본문 2줄","u":"pill 뒤 한 줄"}]}]}
 """
 import sys, json, os, asyncio
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from neungpa_footer import foot
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.environ.get('NM_CSS', 'file:///home/claude/fonts/node_modules/@fontsource/nanum-myeongjo/index.css')
 PAL = {'blue':('#4a5fa6','#2c3d7a','#eef1f9'), 'purple':('#6f5aa8','#4a3684','#f2eff9'), 'teal':('#3d8b8d','#1f5f61','#ecf5f5'),
@@ -43,7 +45,7 @@ def grid(p, P):
     return (f'<html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>{css}</style></head><body><div class="w">'
             f'<div class="lb">능파명리</div>{kk}<div class="tt">{p["t1"]} <em>{p["t2"]}</em></div>'
             f'<div class="lg"><span><i style="background:{L}"></i>★ 행운의 달</span><span><i style="background:{WINE}"></i>조심할 달</span><span><i style="background:#efeef3;box-shadow:0 0 0 2px #d8d6de inset"></i>보통</span></div>'
-            f'<div class="g">{cells}</div></div></body></html>')
+            f'<div class="g">{cells}</div>{foot(L)}</div></body></html>')
 def page(p, P, k):
     if p.get('months'): return grid(p, P)
     L, D, BG = P
@@ -73,7 +75,7 @@ def page(p, P, k):
     kk = f'<div class="kk">{p["kicker"]}</div>' if p.get('kicker') else ''
     return (f'<html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>{css}</style></head><body><div class="w">'
             f'<div class="lb">능파명리</div>{kk}<div class="tt">{p["t1"]} <em>{p["t2"]}</em></div><div class="ld">{p["lead"]}</div>'
-            f'<div class="tb">{rows}</div></div>{js}</body></html>')
+            f'<div class="tb">{rows}</div>{foot(L)}</div>{js}</body></html>')
 async def render(d, out):
     from playwright.async_api import async_playwright
     os.makedirs(out, exist_ok=True); P = PAL[d.get('pal', 'blue')]; n = len(d['pages'])
