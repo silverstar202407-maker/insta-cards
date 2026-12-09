@@ -104,7 +104,7 @@ def promo_page(el):
            f".top{{top:0;height:169px;border-bottom:3px solid {d}}}.foot{{top:1280px;height:70px;border-top:3px solid {d}}}"
            f".top:after,.foot:after{{content:'';position:absolute;left:14px;right:14px;top:12px;bottom:12px;border:2px dashed rgba(243,234,216,.55);border-radius:6px}}"
            f".foot:after{{top:9px;bottom:9px}}"
-           f".brand{{color:#fbf6ea;font-size:54px;font-weight:800;letter-spacing:8px;padding-left:8px}}"
+           f".brand{{color:#fbf6ea;font-size:38px;font-weight:800;letter-spacing:10px;padding-left:10px}}"
            f".pg{{color:#f3ead8;font-size:26px}}")
     return (f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>"
             f"<div class='img'></div><div class='top'><div class='brand'>도요명리 신년운세</div></div><div class='foot'><div class='pg'>3 / 3</div></div></body></html>")
