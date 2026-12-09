@@ -5,13 +5,18 @@ data.json: doyo-top3-post/sample/data.json 참고 (el: 목화토금수, items/ye
 생년: 쥐 60·72·84·96 / 소 61·73·85·97 / 호랑이 62·74·86·98 / 토끼 63·75·87·99 / 용 64·76·88·00 / 뱀 65·77·89·01 /
       말 66·78·90·02 / 양 67·79·91·03 / 원숭이 56·68·80·92 / 닭 57·69·81·93 / 개 58·70·82·94 / 돼지 59·71·83·95
 OVERFLOW 가 출력되면 문구를 줄여 다시 실행. 글꼴: FONTDIR (doyo_table_gen.py 와 동일)."""
-import html, json, os, sys
+import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import doyo_badges
 from doyo_table_gen import FF, EL_COLOR, years
 from playwright.sync_api import sync_playwright
 from PIL import Image
 e = html.escape
+
+
+def hl(t):
+    """*중요단어* 만 형광펜 하이라이트."""
+    return re.sub(r'\*(.+?)\*', r'<mark>\1</mark>', html.escape(t))
 FOOT = "댓글에 생년월일시와 고민을 남겨주세요! 간단히 사주를 풀이해드립니다."
 DDI = dict(zip("자축인묘진사오미신유술해", "쥐 소 호랑이 토끼 용 뱀 말 양 원숭이 닭 개 돼지".split()))
 
@@ -41,7 +46,7 @@ body{{width:1080px;height:1350px;background:#ece5d9;font-family:NM,'Noto Serif C
 .hd{{font-size:44px;font-weight:800;line-height:58px;white-space:nowrap}}
 .ln{{font-size:33px;font-weight:700;line-height:46px;white-space:nowrap;width:max-content}}
 .ln u{{text-decoration:none;color:{d};margin-right:10px}}
-.ln span{{background:linear-gradient(transparent 62%,rgba(0,0,0,.0) 62%);background-image:linear-gradient(transparent 62%,{c}33 62%)}}
+.ln mark{{color:inherit;background:linear-gradient(transparent 58%,{c}4d 58%)}}
 .tg{{display:inline-block;color:#fff;font-size:23px;font-weight:700;padding:0 10px;border-radius:4px;margin-right:12px;line-height:34px}}
 .cta{{position:absolute;left:28px;right:28px;top:1205px;height:56px;background:{d};color:#fbf6ea;border-radius:10px;text-align:center;line-height:56px;font-size:28px;font-weight:700}}
 """
@@ -59,14 +64,14 @@ def build(d):
     r1 = "".join(
         f"<div class='row'><div class='lf'><div class='rk'>{i+1}위</div>{doyo_badges.html(t['z'])}</div><div class='tx'>"
         f"<div class='pill'>{e(t['tag'])}</div><div class='hd'>{e(t['hd'])}</div>"
-        + "".join(f"<div class='ln'><u>{e(k)}</u><span>{e(v)}</span></div>" for k, v in t["lines"])
-        + f"<div class='ln'><i class='tg' style='background:#8a3326'>주의</i><span>{e(t['warn'])}</span></div></div></div>"
+        + "".join(f"<div class='ln'><u>{e(k)}</u><span>{hl(v)}</span></div>" for k, v in t["lines"])
+        + f"<div class='ln'><i class='tg' style='background:#8a3326'>주의</i><span>{hl(t['warn'])}</span></div></div></div>"
         for i, t in enumerate(d["items"]))
     r2 = "".join(
         f"<div class='row'><div class='lf'><div class='rk'>{i+1}위</div>{doyo_badges.html(t['z'])}</div><div class='tx'>"
         f"<div class='pill'>{e(t['tag'])}</div>"
-        + "".join(f"<div class='ln'><u>{y:02d}년생</u><span>{e(l)}</span></div>" for y, l in zip(years(t["z"]), t["lines"]))
-        + f"<div class='ln'><i class='tg' style='background:#b0803a'>활용</i><span>{e(t['use'])}</span></div></div></div>"
+        + "".join(f"<div class='ln'><u>{y:02d}년생</u><span>{hl(l)}</span></div>" for y, l in zip(years(t["z"]), t["lines"]))
+        + f"<div class='ln'><i class='tg' style='background:#b0803a'>활용</i><span>{hl(t['use'])}</span></div></div></div>"
         for i, t in enumerate(d["years"]))
     cta = ""
     return (band(d["title"], 1, el, r1, d["sub"], 1030, cta),
