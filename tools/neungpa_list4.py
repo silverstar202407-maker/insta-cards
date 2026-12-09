@@ -53,7 +53,7 @@ def page(p, P, k):
 .lb{{text-align:center;font-size:29px;font-weight:800;letter-spacing:8px;color:{L};margin-top:14px}}
 .kk{{text-align:center;font-size:27px;font-weight:700;color:#777;margin-top:6px}}
 .tt{{text-align:center;font-size:66px;font-weight:800;letter-spacing:-1.5px;white-space:nowrap;overflow:hidden;margin:0 10px}}.tt em{{font-style:normal;color:{D}}}
-.ld{{margin:10px 18px 12px;background:{BG};border-left:7px solid {L};padding:12px 20px;font-size:27px;font-weight:700;line-height:1.5}}.ld em{{font-style:normal;color:{D}}}
+.ld{{word-break:keep-all;margin:10px 18px 12px;background:{BG};border-left:7px solid {L};padding:12px 20px;font-size:27px;font-weight:700;line-height:1.5}}.ld em{{font-style:normal;color:{D}}}
 .tb{{flex:1;display:flex;flex-direction:column;border-top:2px solid #e3e3e8}}
 .r{{flex:1;display:flex;align-items:center;border-bottom:2px solid #e3e3e8}}.r:last-child{{border-bottom:0}}.r:nth-child(even){{background:{BG}}}
 .lf{{width:168px;flex:none;display:flex;flex-direction:column;align-items:center}}
