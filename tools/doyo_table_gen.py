@@ -58,12 +58,12 @@ def css(el):
     return f"""{FF}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1080px;height:1350px;background:#ece5d9;font-family:NM,'Noto Serif CJK KR',serif;color:#2b2622;position:relative;overflow:hidden}}
-.top{{position:absolute;left:0;top:0;width:1080px;height:169px;background:{c};border-bottom:3px solid {d};text-align:center}}
+.top{{position:absolute;left:0;top:0;width:1080px;height:169px;background:{c};border-bottom:3px solid {d};text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}}
 .top:after{{content:"";position:absolute;left:14px;right:14px;top:12px;bottom:12px;border:2px dashed rgba(243,234,216,.55);border-radius:6px}}
 .foot{{position:absolute;left:0;top:1280px;width:1080px;height:70px;background:{c};border-top:3px solid {d}}}
 .foot:after{{content:"";position:absolute;left:14px;right:14px;top:9px;bottom:9px;border:2px dashed rgba(243,234,216,.55);border-radius:6px}}
-.brand{{position:absolute;top:42px;width:100%;color:#f3ead8;font-size:27px;font-weight:700;letter-spacing:22px;padding-left:22px}}
-.title{{position:absolute;top:78px;width:100%;font-size:56px;font-weight:800;letter-spacing:-1px;color:#fbf6ea}}
+.brand{{width:100%;line-height:30px;color:#f3ead8;font-size:27px;font-weight:700;letter-spacing:22px;padding-left:22px}}
+.title{{width:100%;line-height:62px;font-size:56px;font-weight:800;letter-spacing:-1px;color:#fbf6ea}}
 .tbl{{position:absolute;left:0;top:172px;width:1080px;height:1105px;border-bottom:3px solid #2b2622;display:flex;flex-direction:column}}
 .row{{position:relative;flex:1;display:flex;border-bottom:1px solid #d8cfbf}}
 .row:last-child{{border-bottom:none}}
@@ -76,7 +76,7 @@ body{{width:1080px;height:1350px;background:#ece5d9;font-family:NM,'Noto Serif C
 .yr div,.tx div{{height:44px;line-height:44px;white-space:nowrap;width:max-content}}
 .yr div{{font-size:35px;font-weight:400;color:#3c342d}}
 .tx div{{font-size:34px;font-weight:700;color:#2b2622;letter-spacing:-0.5px}}
-.pg{{position:absolute;top:1294px;width:100%;text-align:center;font-size:26px;color:#f3ead8;z-index:2}}
+.pg{{position:absolute;top:1280px;height:70px;line-height:70px;width:100%;text-align:center;font-size:26px;color:#f3ead8;z-index:2}}
 """
 
 
