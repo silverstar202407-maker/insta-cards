@@ -64,7 +64,7 @@ body{{width:1080px;height:1350px;background:#ece5d9;font-family:NM,'Noto Serif C
 .foot:after{{content:"";position:absolute;left:14px;right:14px;top:9px;bottom:9px;border:2px dashed rgba(243,234,216,.55);border-radius:6px}}
 .brand{{width:100%;line-height:30px;color:#f3ead8;font-size:27px;font-weight:700;letter-spacing:22px;padding-left:22px}}
 .title{{width:100%;line-height:62px;font-size:56px;font-weight:800;letter-spacing:-1px;color:#fbf6ea}}
-.tbl{{position:absolute;left:0;top:172px;width:1080px;height:1105px;border-bottom:3px solid #2b2622;display:flex;flex-direction:column}}
+.tbl{{position:absolute;left:0;top:172px;width:1080px;height:1105px;display:flex;flex-direction:column}}
 .row{{position:relative;flex:1;display:flex;border-bottom:1px solid #d8cfbf}}
 .row:last-child{{border-bottom:none}}
 .row:nth-child(odd){{background:#f6efe3}}
