@@ -29,7 +29,7 @@ def page(d,P,rows_html,title):
     css=f"""body{{margin:0;width:1080px;height:1350px;background:#fff;font-family:'Nanum Myeongjo';color:#26282e}}
 .w{{position:absolute;inset:24px 22px;border-top:5px solid {L};border-bottom:5px solid {L};display:flex;flex-direction:column}}
 .lb{{text-align:center;font-size:30px;font-weight:800;letter-spacing:9px;color:{L};margin-top:22px}}
-.tt{{text-align:center;font-weight:800;letter-spacing:-1px;margin:6px 20px 0;white-space:nowrap;overflow:hidden}}
+.tt{{flex:none;text-align:center;font-weight:800;letter-spacing:-1px;margin:6px 20px 0;white-space:nowrap;overflow:hidden}}
 .sb{{text-align:center;font-size:27px;font-weight:800;color:{D};margin:10px 0 18px}}
 .tb{{flex:1;display:flex;flex-direction:column;border-top:2px solid {LN}}}
 .r{{flex:1;display:flex;border-bottom:2px solid {LN}}}.r:last-child{{border-bottom:0}}
@@ -40,7 +40,7 @@ def page(d,P,rows_html,title):
 .rt{{flex:1;min-width:0;background:{BG};padding:10px 26px;display:flex;flex-direction:column;justify-content:center}}
 .tg{{align-self:flex-start;background:{D};color:#fff;font-size:25px;font-weight:800;padding:5px 20px;border-radius:24px;margin-bottom:12px}}
 .h{{font-size:44px;font-weight:800;line-height:1.25;margin-bottom:10px;letter-spacing:-1px;white-space:nowrap;overflow:hidden}}
-.l{{font-size:33px;font-weight:700;line-height:1.55;white-space:nowrap;overflow:hidden}}.l .k{{color:{L};margin-right:12px}}
+.l{{font-size:33px;font-weight:700;line-height:1.42;white-space:nowrap;overflow:hidden}}.l .k{{color:{L};margin-right:12px}}
 .mk{{background:linear-gradient(transparent 55%,{LN} 55%)}}
 .p{{display:inline-block;color:#fff;font-size:26px;font-weight:800;padding:2px 12px;border-radius:5px;margin-right:12px;vertical-align:4px}}
 .wn .p{{background:#8a3442}}.us .p{{background:#c0843c}}"""
