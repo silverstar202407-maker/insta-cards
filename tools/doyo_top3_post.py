@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """도요명리 'TOP3 + 생년별' 피드 2장 생성기 (1080x1350). 상·하단 띠는 주제 오행 색(자수 배지 실색).
-사용: python3 tools/doyo_top3_post.py <data.json> <출력폴더>   -> 01.jpg(TOP3) 02.jpg(생년별)
+사용: python3 tools/doyo_top3_post.py <data.json> <출력폴더>   -> 01.jpg(TOP3) 02.jpg(생년별) 03.jpg(신년운세 광고, 고정 양식)
 data.json: doyo-top3-post/sample/data.json 참고 (el: 목화토금수, items/years 각 3개, 1위부터)
 생년: 쥐 60·72·84·96 / 소 61·73·85·97 / 호랑이 62·74·86·98 / 토끼 63·75·87·99 / 용 64·76·88·00 / 뱀 65·77·89·01 /
       말 66·78·90·02 / 양 67·79·91·03 / 원숭이 56·68·80·92 / 닭 57·69·81·93 / 개 58·70·82·94 / 돼지 59·71·83·95
@@ -8,7 +8,7 @@ OVERFLOW 가 출력되면 문구를 줄여 다시 실행. 글꼴: FONTDIR (doyo_
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import doyo_badges
-from doyo_table_gen import FF, EL_COLOR, years
+from doyo_table_gen import FF, EL_COLOR, years, promo_page
 from playwright.sync_api import sync_playwright
 from PIL import Image
 e = html.escape
@@ -90,6 +90,9 @@ def main():
                 print("OVERFLOW", n, t); bad = True
             png = os.path.join(out, f"0{n}.png"); pg.screenshot(path=png)
             Image.open(png).convert("RGB").save(os.path.join(out, f"0{n}.jpg"), quality=95); os.remove(png)
+        pg.set_content(promo_page(d["el"])); pg.wait_for_timeout(400)   # 03: 고정 신년운세 광고 카드(오행 색 띠)
+        png = os.path.join(out, "03.png"); pg.screenshot(path=png)
+        Image.open(png).convert("RGB").save(os.path.join(out, "03.jpg"), quality=95); os.remove(png)
         b.close()
     print("DONE_WITH_OVERFLOW" if bad else "DONE", out)
 
