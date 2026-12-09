@@ -98,8 +98,8 @@ def promo_page(el):
     uri = "data:image/jpeg;base64," + base64.b64encode(open(PROMO, "rb").read()).decode()
     c, d = EL_COLOR[el]
     css = (f"{FF}*{{margin:0;padding:0;box-sizing:border-box}}"
-           f"body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:NM,'Noto Serif CJK KR',serif;background:#ece5d9}}"
-           f".img{{position:absolute;left:0;top:175px;width:1080px;height:1105px;background:url({uri}) 0 -150px/1080px 1350px}}"
+           f"body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:NM,'Noto Serif CJK KR',serif;background:#ece4d7}}"
+           f".img{{position:absolute;left:0;top:150px;width:1080px;height:1130px;background:url({uri}) 0 -150px/1080px 1350px;transform-origin:540px 550px;transform:translateY(25.5px) scale(.94)}}"
            f".top,.foot{{position:absolute;left:0;width:1080px;background:{c};display:flex;align-items:center;justify-content:center}}"
            f".top{{top:0;height:169px;border-bottom:3px solid {d}}}.foot{{top:1280px;height:70px;border-top:3px solid {d}}}"
            f".top:after,.foot:after{{content:'';position:absolute;left:14px;right:14px;top:12px;bottom:12px;border:2px dashed rgba(243,234,216,.55);border-radius:6px}}"
