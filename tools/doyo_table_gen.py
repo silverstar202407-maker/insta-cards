@@ -92,6 +92,23 @@ def page(title, rows, n, el):
             f"<div class='tbl'>{''.join(body)}</div><div class='foot'></div><div class='pg'>{n} / 3</div></body></html>")
 
 
+def promo_page(el):
+    """03 프로모: 고정 이미지 위에 상·하단 오행 색 띠(스티치 박스)를 덧입힌다."""
+    import base64
+    uri = "data:image/jpeg;base64," + base64.b64encode(open(PROMO, "rb").read()).decode()
+    c, d = EL_COLOR[el]
+    css = (f"{FF}*{{margin:0;padding:0;box-sizing:border-box}}"
+           f"body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:NM,'Noto Serif CJK KR',serif;background:url({uri}) 0 0/1080px 1350px}}"
+           f".top,.foot{{position:absolute;left:0;width:1080px;background:{c};display:flex;align-items:center;justify-content:center}}"
+           f".top{{top:0;height:150px;border-bottom:3px solid {d}}}.foot{{top:1280px;height:70px;border-top:3px solid {d}}}"
+           f".top:after,.foot:after{{content:'';position:absolute;left:14px;right:14px;top:12px;bottom:12px;border:2px dashed rgba(243,234,216,.55);border-radius:6px}}"
+           f".foot:after{{top:9px;bottom:9px}}"
+           f".brand{{color:#fbf6ea;font-size:40px;font-weight:800;letter-spacing:26px;padding-left:26px}}"
+           f".pg{{color:#f3ead8;font-size:26px}}")
+    return (f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>"
+            f"<div class='top'><div class='brand'>도요명리</div></div><div class='foot'><div class='pg'>3 / 3</div></div></body></html>")
+
+
 def main():
     data = json.load(open(sys.argv[1], encoding="utf-8"))
     out = sys.argv[2]
@@ -116,8 +133,13 @@ def main():
             pg.screenshot(path=png)
             Image.open(png).convert("RGB").save(os.path.join(out, f"0{n}.jpg"), quality=95)
             os.remove(png)
+        pg.set_content(promo_page(el))
+        pg.wait_for_timeout(400)
+        png = os.path.join(out, "03.png")
+        pg.screenshot(path=png)
+        Image.open(png).convert("RGB").save(os.path.join(out, "03.jpg"), quality=95)
+        os.remove(png)
         b.close()
-    shutil.copy(PROMO, os.path.join(out, "03.jpg"))
     print("DONE" if not bad else "DONE_WITH_OVERFLOW", out)
 
 
