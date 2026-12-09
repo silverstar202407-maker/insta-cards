@@ -15,7 +15,7 @@ lines 4개는 그 띠의 생년 4개(오래된 순)에 맞춘 문구. "~다. ~�
 생년: 쥐 60·72·84·96 / 소 61·73·85·97 / 호랑이 62·74·86·98 / 토끼 63·75·87·99 / 용 64·76·88·00 / 뱀 65·77·89·01 /
       말 66·78·90·02 / 양 67·79·91·03 / 원숭이 56·68·80·92 / 닭 57·69·81·93 / 개 58·70·82·94 / 돼지 59·71·83·95
 글자가 칸을 넘으면 OVERFLOW 를 출력한다 — 문구를 줄여 다시 실행."""
-import html, json, os, shutil, sys
+import html, json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -31,6 +31,21 @@ ZHI = "자축인묘진사오미신유술해"
 PROMO = os.path.join(ROOT, "doyo-table", "promo_newyear.jpg")
 e = html.escape
 
+# 오행 색 = 띠 자수 패치(tools/doyo_badges)에서 뽑은 실색: 木 인·묘 / 火 오 / 土 미·축 / 金 신 / 水 자·해
+GAN = "갑을병정무기경신임계"
+GAN_EL = dict(zip(GAN, "목목화화토토금금수수"))
+EL_COLOR = {"목": ("#4a6030", "#3a4c26"), "화": ("#b03a1a", "#8c2c12"),
+            "토": ("#a87818", "#86600f"), "금": ("#6c6c6c", "#545454"), "수": ("#26405f", "#1b304a")}
+
+
+def day_element(data):
+    """일진 천간의 오행. data['el'] 이 있으면 우선, 없으면 title 의 '○○일' 첫 글자(천간)에서."""
+    if data.get("el") in EL_COLOR:
+        return data["el"]
+    m = re.search(r"([갑을병정무기경신임계])[가-힣]일", data["title"])
+    assert m, "title 에서 일진 천간을 찾지 못함 (data.json 에 \"el\" 지정 가능)"
+    return GAN_EL[m.group(1)]
+
 
 def years(z):
     i = ZHI.index(z)
@@ -38,12 +53,17 @@ def years(z):
     return [(base + 12 * k) % 100 for k in range(4)]
 
 
-CSS = f"""{FF}
+def css(el):
+    c, d = EL_COLOR[el]
+    return f"""{FF}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1080px;height:1350px;background:#ece5d9;font-family:NM,'Noto Serif CJK KR',serif;color:#2b2622;position:relative;overflow:hidden}}
-.top{{position:absolute;left:0;top:0;width:1080px;height:169px;border-bottom:3px solid #2b2622;text-align:center}}
-.brand{{position:absolute;top:42px;width:100%;color:#b0402c;font-size:27px;font-weight:700;letter-spacing:22px;padding-left:22px}}
-.title{{position:absolute;top:78px;width:100%;font-size:56px;font-weight:800;letter-spacing:-1px}}
+.top{{position:absolute;left:0;top:0;width:1080px;height:169px;background:{c};border-bottom:3px solid {d};text-align:center}}
+.top:after{{content:"";position:absolute;left:14px;right:14px;top:12px;bottom:12px;border:2px dashed rgba(243,234,216,.55);border-radius:6px}}
+.foot{{position:absolute;left:0;top:1280px;width:1080px;height:70px;background:{c};border-top:3px solid {d}}}
+.foot:after{{content:"";position:absolute;left:14px;right:14px;top:9px;bottom:9px;border:2px dashed rgba(243,234,216,.55);border-radius:6px}}
+.brand{{position:absolute;top:42px;width:100%;color:#f3ead8;font-size:27px;font-weight:700;letter-spacing:22px;padding-left:22px}}
+.title{{position:absolute;top:78px;width:100%;font-size:56px;font-weight:800;letter-spacing:-1px;color:#fbf6ea}}
 .tbl{{position:absolute;left:0;top:172px;width:1080px;height:1105px;border-bottom:3px solid #2b2622;display:flex;flex-direction:column}}
 .row{{position:relative;flex:1;display:flex;border-bottom:1px solid #d8cfbf}}
 .row:last-child{{border-bottom:none}}
@@ -56,20 +76,20 @@ body{{width:1080px;height:1350px;background:#ece5d9;font-family:NM,'Noto Serif C
 .yr div,.tx div{{height:44px;line-height:44px;white-space:nowrap;width:max-content}}
 .yr div{{font-size:35px;font-weight:400;color:#3c342d}}
 .tx div{{font-size:34px;font-weight:700;color:#2b2622;letter-spacing:-0.5px}}
-.pg{{position:absolute;top:1292px;width:100%;text-align:center;font-size:26px;color:#8b8378}}
+.pg{{position:absolute;top:1294px;width:100%;text-align:center;font-size:26px;color:#f3ead8;z-index:2}}
 """
 
 
-def page(title, rows, n):
+def page(title, rows, n, el):
     body = []
     for r in rows:
         z, lines = r["z"], r["lines"]
         yr = "".join(f"<div>{y:02d}년생</div>" for y in years(z))
         tx = "".join(f"<div>{e(t)}</div>" for t in lines)
         body.append(f"<div class='row'>{doyo_badges.html(z)}<div class='yr'>{yr}</div><div class='tx'>{tx}</div></div>")
-    return (f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>"
+    return (f"<html><head><meta charset='utf-8'><style>{css(el)}</style></head><body>"
             f"<div class='top'><div class='brand'>도요명리</div><div class='title'>{e(title)}</div></div>"
-            f"<div class='tbl'>{''.join(body)}</div><div class='pg'>{n} / 3</div></body></html>")
+            f"<div class='tbl'>{''.join(body)}</div><div class='foot'></div><div class='pg'>{n} / 3</div></body></html>")
 
 
 def main():
@@ -77,6 +97,7 @@ def main():
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     rows = data["rows"]
+    el = day_element(data)
     assert len(rows) == 12 and all(len(r["lines"]) == 4 for r in rows), "rows 12개, 각 lines 4개"
     for r, z in zip(rows, ZHI):
         assert r["z"] == z, f"순서 오류: {r['z']} != {z}"
@@ -85,7 +106,7 @@ def main():
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         for n, part in ((1, rows[:6]), (2, rows[6:])):
-            pg.set_content(page(data["title"], part, n))
+            pg.set_content(page(data["title"], part, n, el))
             pg.wait_for_timeout(400)
             over = pg.evaluate("""()=>[...document.querySelectorAll('.tx div')].filter(d=>d.getBoundingClientRect().right>1050).map(d=>d.textContent)""")
             for t in over:
