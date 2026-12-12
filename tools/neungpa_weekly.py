@@ -33,7 +33,7 @@ def page(d, P, body, t2, half):
 .lb{{text-align:center;font-size:29px;font-weight:800;letter-spacing:8px;color:{L};margin-top:14px}}
 .tt{{text-align:center;font-size:66px;font-weight:800;letter-spacing:-1px;margin-top:2px;white-space:nowrap}}.tt em{{font-style:normal;color:{D}}}
 .sb{{align-self:center;border:2px solid {D};border-radius:40px;padding:6px 26px;font-size:26px;font-weight:700;margin:10px 0 12px;color:#333}}
-.tb{{flex:1;display:flex;flex-direction:column;border-top:2px solid {LN}}}
+.tb{{flex:1;min-height:0;display:flex;flex-direction:column;border-top:2px solid {LN}}}
 .r{{flex:1;display:flex;align-items:center;border-bottom:2px solid {LN}}}.r:last-child{{border-bottom:0}}.r:nth-child(even){{background:{BG}}}
 .bd{{width:126px;height:126px;flex:none;margin:0 22px 0 24px;border-radius:50%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 0 4px rgba(255,255,255,.55) inset,0 0 0 3px {LN}}}
 .bd b{{font-family:'Noto Serif CJK KR','Nanum Myeongjo';font-size:66px;font-weight:900}}.bd span{{font-size:21px;font-weight:800;margin-top:4px}}
@@ -42,7 +42,7 @@ def page(d, P, body, t2, half):
 .d{{font-size:33px;font-weight:700;margin:8px 0 8px;white-space:nowrap;overflow:hidden;letter-spacing:-.5px}}
 .t{{font-size:27px;font-weight:800;white-space:nowrap;overflow:hidden}}.t .p{{display:inline-block;color:#fff;padding:1px 12px;border-radius:4px;margin-right:9px;font-size:24px}}
 .g{{color:#2e7a55;margin-right:14px}}.g .p{{background:#2e7a55}}.x{{color:#9a3040}}.x .p{{background:#8f2f3d}}
-.y{{font-size:33px;font-weight:700;line-height:1.28;white-space:nowrap;overflow:hidden;letter-spacing:-.5px}}.y b{{color:{D};margin-right:14px}}
+.y{{font-size:33px;font-weight:700;line-height:1.16;white-space:nowrap;overflow:hidden;letter-spacing:-.5px}}.y b{{color:{D};margin-right:14px}}
 .mk{{background:linear-gradient(transparent 58%,{LN} 58%)}}"""
     js = """<script>document.fonts.ready.then(()=>document.querySelectorAll('.tt,.h,.d,.t,.y').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>16){s-=1;e.style.fontSize=s+'px'}}))</script>"""
     return (f'<html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>{css}</style></head><body><div class="w">'
