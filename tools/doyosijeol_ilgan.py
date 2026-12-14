@@ -111,9 +111,9 @@ def stem(d, P, i, s):
     head = f'<p style="margin:0;font-size:38px;line-height:1.25;font-weight:900;color:{P["acc"]};letter-spacing:-1px">{esc(s["head"])}</p>'
     body = f'<p style="margin:0;font-size:25px;line-height:1.55;color:{TXT};word-break:keep-all">{mark(s["body"], s["hl"], P)}</p>'
     boxes = "".join(
-        f'<div style="background:{CARD};border:1.5px solid #2a2a2e;border-left:7px solid {BOXC[lab]};border-radius:14px;padding:9px 20px 10px;display:flex;flex-direction:column;justify-content:center;gap:4px;flex:1">'
+        f'<div style="background:{CARD};border:1.5px solid #2a2a2e;border-left:7px solid {BOXC[lab]};border-radius:14px;padding:7px 20px 8px;display:flex;flex-direction:column;justify-content:center;gap:4px;flex:1">'
         f'<b style="font-size:22px;color:{BOXC[lab]}">{lab}</b>'
-        f'<p style="margin:0;font-size:22px;line-height:1.5;color:#d6d5d2;word-break:keep-all">{esc(t)}</p></div>' for lab, t in s["boxes"])
+        f'<p style="margin:0;font-size:21px;line-height:1.45;color:#d6d5d2;word-break:keep-all">{esc(t)}</p></div>' for lab, t in s["boxes"])
     ilju = "".join(f'<p style="margin:0;font-size:21px;white-space:nowrap;color:#d6d5d2"><b style="color:{P["acc"]}">{esc(a)}</b> {esc(b)}</p>' for a, b in s["ilju"])
     il = (f'<div style="background:{CARD};border-radius:14px;padding:14px 22px;display:flex;flex-direction:column;gap:8px">'
           f'<b style="font-size:23px;color:{P["acc"]}">일주별 한 줄</b>'
