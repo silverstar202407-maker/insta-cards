@@ -155,6 +155,7 @@ def main():
     d = json.load(open(data_path, encoding="utf-8"))
     assert len(d["stems"]) == 10 and len(d["info"]["items"]) == 4
     P = d["palette"]
+    C.update(d.get("colors") or {})  # 선택: 글자색 등 덮어쓰기 (예: {"txt": "#ffffff"})
     if d.get("theme") == "light":
         C.clear(); C.update(LIGHT)
         BOXC.update({"일, 직장": "#4f6fb0", "재물": "#b08a2a", "관계, 애정": "#c0566e", "건강, 주의": "#4f8a5e"})
