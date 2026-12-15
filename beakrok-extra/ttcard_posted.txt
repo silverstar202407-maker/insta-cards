@@ -11,3 +11,4 @@
 2026-12-14 09 beakrok-extra/tti2027/11 개띠
 2026-12-15 09 beakrok-extra/tti2027/12 돼지띠
 2026-12-15 14 beakrok-extra/ttcard/2026-12-dongji/01 쥐띠
+2026-12-16 09 beakrok-extra/ttcard/2026-12-dongji/02 소띠
