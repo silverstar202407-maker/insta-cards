@@ -457,12 +457,12 @@
  },
  "positions": {
   "info": "center 40%",
-  "p1": "center 54%",
-  "p2": "center 42%",
-  "p3": "center 25%",
-  "p4": "center 32%",
-  "p5": "center 28%",
-  "p6": "center 62%",
-  "outro": "center 60%"
+  "p1": "center 72%",
+  "p2": "center 72%",
+  "p3": "center 35%",
+  "p4": "center 45%",
+  "p5": "center 40%",
+  "p6": "center 60%",
+  "outro": "center 55%"
  }
 }
