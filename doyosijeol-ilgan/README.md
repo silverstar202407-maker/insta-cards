@@ -7,3 +7,4 @@
 13. 신년운세 안내 + 하단 그림
 - 그림: 같은 날짜의 doyosijeol-magazine/{날짜}/img/cover·outro 가 있으면 쓰고, 없으면 기본 그림.
 - 날짜별 폴더: doyosijeol-ilgan/YYYY-MM-DD/ (data.json, caption.txt, 01~13 png, done.txt)
+- 밝은 배경판(2026-12-16 사용자 요청 "검은색 배경색 바꿔서"): data.json 에 "theme": "light" 와 palette 의 chipbg·chiptxt·tipbg 를 주면 크림 배경(매거진과 같은 톤)으로 뽑힌다. 예시: doyosijeol-ilgan/2026-12-16/light/
