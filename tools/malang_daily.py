@@ -20,9 +20,15 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(HERE, '..', 'malang-saju', 'assets')
 W, H = 1080, 1350
-BROWN = (92, 58, 34)
-RED = (176, 58, 46)
-BAR = (110, 70, 42)
+# 말랑사주 메인 팔레트(2026-12-17 고정): 크림 #FAF1E4 · 살구 햄찌 #E7A45C · 카카오 #76513C · 새싹 녹색 #8DAD91 · 매화 핑크 #DB8E91
+CREAM = (250, 241, 228)
+APRICOT = (231, 164, 92)
+CACAO = (118, 81, 60)
+SPROUT = (141, 173, 145)
+PLUM = (219, 142, 145)
+BROWN = CACAO
+RED = PLUM
+BAR = CACAO
 
 def font(kind, size):
     paths = {
@@ -71,12 +77,12 @@ def main(data_path, out_dir):
         for k in range(6):
             y0 = top + k * (bh + gap)
             pd.rounded_rectangle((120, y0 * 2 + 6, 2040, (y0 + bh) * 2 + 6), radius=44, fill=(160, 120, 80, 40))
-            pd.rounded_rectangle((120, y0 * 2, 2040, (y0 + bh) * 2), radius=44, fill=(255, 252, 246, 235))
-            pd.line((464, (y0 + 18) * 2, 464, (y0 + bh - 18) * 2), fill=(214, 186, 156, 255), width=3)
+            pd.rounded_rectangle((120, y0 * 2, 2040, (y0 + bh) * 2), radius=44, fill=CREAM + (240,))
+            pd.line((464, (y0 + 18) * 2, 464, (y0 + bh - 18) * 2), fill=SPROUT + (255,), width=3)
         im.alpha_composite(lay.resize((W, H), Image.LANCZOS))
         d = ImageDraw.Draw(im)
         db = d.textbbox((0, 0), ds, font=df)
-        d.text((W / 2 - (db[0] + db[2]) / 2, dy + 26 - (db[1] + db[3]) / 2), ds, font=df, fill=(255, 246, 232))
+        d.text((W / 2 - (db[0] + db[2]) / 2, dy + 26 - (db[1] + db[3]) / 2), ds, font=df, fill=CREAM)
 
         fy, ft, fn = font('sans_b', 27), font('sans_m', 27), font('serif_b', 28)
         for k in range(6):
@@ -95,7 +101,7 @@ def main(data_path, out_dir):
                 txt = lines[j].strip()
                 if 370 + d.textlength(txt, font=ft) > 1000:
                     print(f'OVERFLOW {NAMES[i]} {YEARS[i][j]}년생: {txt}'); warn = True
-                d.text((262, ly), YEARS[i][j] + '년생', font=fy, fill=RED)
+                d.text((262, ly), YEARS[i][j] + '년생', font=fy, fill=APRICOT)
                 d.text((370, ly), txt, font=ft, fill=BROWN)
                 ly += 34
         im.convert('RGB').save(os.path.join(out_dir, f'{n + 1:02d}.jpg'), quality=92)
