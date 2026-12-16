@@ -14,3 +14,9 @@
 - 3장: 고정 영상 `malang-saju/fixed/star_page3.mp4` (검은 린넨 배경, "고민이 있다면…" + 움직이는 햄찌). 바꾸지 않는다.
 - 기준 예시: `malang-saju/star/2026-12-17/` (data.json, caption.txt). 게시 기록: `malang-saju/star_posted.txt`
 - 디자인(사용자 확정 2026-12-17): 검은 린넨 배경, 위아래 살구색 줄, 흰 자수 "말랑사주" 로고 + "오늘의 별자리운세" 제목, 살구 날짜 배지(카카오 글씨), 반투명 어두운 카드 6개(별자리 햄찌 + 이름(살구) + 날짜 범위), 항목 글씨색: 총운 살구 · 연애 매화 핑크 · 금전 새싹 녹색 · 일 흰색, 본문 크림.
+
+## 출근길 직장인 오늘의 운세뉴스 (태어난 달로 보는 직장운 & 대인관계)
+- 매일 07:21(KST) 예약 작업이 '오늘' 날짜분 6장을 만들어 08:00에 malang_saju_ 에 이미지 캐러셀로 게시한다.
+- `python3 tools/malang_work.py malang-saju/work/{D}/data.json malang-saju/work/{D}` → 01~06.jpg
+- 기준 예시(사용자 확정 2026-12-17): `malang-saju/work/2026-12-17/` (data.json, caption.txt). 게시 기록: `malang-saju/work_posted.txt`
+- 대상: 20~40대 직장인. 본문은 도요시절 월운세 카드 수준의 밀도(달마다 4줄 안팎 풀이 + 형광펜 한 문장 + 총평).
