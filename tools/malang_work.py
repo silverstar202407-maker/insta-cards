@@ -69,6 +69,9 @@ def cover(data):
     return im
 
 INK = (84, 60, 46)
+# 태어난 달 = 절기월: 1월 축월 · 2월 인월 · … · 11월 해월 · 12월 자월 (아이콘 00 쥐 ~ 11 돼지, 월 m → m % 12)
+BRANCH = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
+ICONS = [Image.open(os.path.join(A, 'icons', f'{i:02d}.png')).convert('RGBA') for i in range(12)]
 def wrap_runs(d, text, font, bfont, maxw):
     """[[...]] 구간은 굵게+형광펜. 어절 단위로 줄바꿈."""
     words = []
@@ -115,14 +118,14 @@ def body(data, p):
     for k in range(3):
         m = p * 3 + k + 1
         info = data['months'][str(m)]
-        lay = Image.new('RGBA', (W * 2, H * 2), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-        ld.rounded_rectangle((140, y * 2, 140 + 196, (y + 58) * 2), radius=58, fill=CACAO + (255,))
-        im.alpha_composite(lay.resize((W, H), Image.LANCZOS)); d = ImageDraw.Draw(im)
-        lab = f'{m:02d}'; bb = d.textbbox((0, 0), lab, font=fb)
-        d.text((70 + 49 - (bb[0] + bb[2]) / 2, y + 29 - (bb[1] + bb[3]) / 2), lab, font=fb, fill=CREAM)
+        ic = fit(ICONS[m % 12], h=70)
+        im.alpha_composite(ic, (70 + (78 - ic.width) // 2, int(y + 29 - ic.height / 2)))
         tb = d.textbbox((0, 0), f'{m}월생', font=ftitle)
-        d.text((184, y + 29 - (tb[1] + tb[3]) / 2), f'{m}월생', font=ftitle, fill=(46, 34, 26))
-        cx = 184 + d.textlength(f'{m}월생', font=ftitle) + 18
+        d.text((162, y + 29 - (tb[1] + tb[3]) / 2), f'{m}월생', font=ftitle, fill=(46, 34, 26))
+        bx = 162 + d.textlength(f'{m}월생', font=ftitle) + 10
+        br = BRANCH[m % 12] + '월'; fbr = F(SANS_B, 26); rb = d.textbbox((0, 0), br, font=fbr)
+        d.text((bx, y + 32 - (rb[1] + rb[3]) / 2), br, font=fbr, fill=(150, 120, 100))
+        cx = bx + d.textlength(br, font=fbr) + 16
         chip = f"직장 {'★' * info['work_star']}{'☆' * (5 - info['work_star'])} · 관계 {'★' * info['people_star']}{'☆' * (5 - info['people_star'])}"
         cw = d.textlength(chip, font=fc) + 28
         d.rounded_rectangle((cx, y + 11, cx + cw, y + 47), radius=8, fill=(242, 226, 204))
