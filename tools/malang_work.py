@@ -61,11 +61,11 @@ def cover(data):
     im.alpha_composite(Image.fromarray(grad), (0, H - gh))
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, 17), fill=CACAO); d.rectangle((0, H - 18, W, H), fill=CACAO)
-    lg = fit(logo, h=40)
-    ly = 1312 - lg.height
+    lg = fit(logo, h=28)
+    ly = 1306 - lg.height
     im.alpha_composite(lg, ((W - lg.width) // 2, ly))
     t = fit(TITLE, w=860)
-    ty = ly - 18 - t.height
+    ty = ly - 16 - t.height
     fblk = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
     pill(im, ty - 76 - 34, data['date_label'], F(fblk if os.path.exists(fblk) else SANS_B, 48), fill=DAHONG, h=76, padx=52)
     im.alpha_composite(t, ((W - t.width) // 2, ty))
