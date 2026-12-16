@@ -30,7 +30,7 @@ body{{margin:0;width:1080px;height:1350px;background:#fff;font-family:'Nanum Mye
 .b{{font-size:36px;font-weight:800;line-height:1.4}}
 .yr{{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 26px;border-top:1.5px solid {LN};background:{BG}}}
 .yr .n{{font-size:44px;font-weight:800;color:{D}}}
-.yr .t{{font-size:50px;font-weight:800;line-height:1.3}}
+.yr .t{{font-size:50px;font-weight:800;line-height:1.3;word-break:keep-all}}
 .use{{border-top:1.5px solid {LN};text-align:center;padding:14px 10px;font-size:40px;font-weight:800}}
 .use u{{text-decoration:none;display:inline-block;background:{D};color:#fff;border-radius:8px;padding:0 14px;font-size:30px;margin-right:12px;vertical-align:3px}}"""
 head=lambda t,s:f'<div class=lab>능 파 명 리</div><div class=tt>{t}</div><div class=sub>{s}</div>'
