@@ -9,6 +9,8 @@ def point_color(p1):
             if best is None or s*v>best[0]: best=(s*v,(r,g,b))
     return best[1]
 def recolor(rgb,out,src=SRC):
+    if str(src).endswith('adD.png'):  # 재회운 풀이 광고(D): 고정 색, 재회 소재 전용
+        Image.open(src).convert('RGB').save(out);return
     th,ts,tv=colorsys.rgb_to_hsv(*[c/255 for c in rgb])
     im=Image.open(src).convert('RGB');a=np.asarray(im).astype(float)/255
     hsv=np.asarray(im.convert('HSV')).astype(float)/255
