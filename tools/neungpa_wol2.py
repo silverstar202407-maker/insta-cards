@@ -37,10 +37,10 @@ head=lambda t,s:f'<div class=lab>능 파 명 리</div><div class=tt>{t}</div><di
 secs=''
 for s in d['secs']:
     bl=''.join(f'<div class="b">· {hl(x,RED)}</div>' for x in s['b'])
-    secs+=f'<div class="sec"><div class="cat">{s["n"]}<div class="st">{stars(s["s"],D)}</div></div><div class="bd"><div class="hd">{hl(s["h"],RED)}</div>{bl}</div></div>'
+    secs+=f'<div class="sec"><div class="cat">{s["n"]}<div class="st">{stars(s["s"],D) if s.get("s") else ""}</div></div><div class="bd"><div class="hd">{hl(s["h"],RED)}</div>{bl}</div></div>'
 p1=f"""{head(d['title'],d['sub'])}<div class=row1><div class=bd0><b>{d['z']}</b><i>{d['nm']}</i></div><div><span class=tag>{d['tag']}</span><div class=core>{hl(d['core'],RED)}</div></div></div>{secs}{foot(D)}"""
 yr=''.join(f'<div class=yr><div class=n>{y}</div><div class=t>{hl(t,RED)}</div></div>' for y,t in d['ys'])
-t2=d['title'].replace('운세','생년별 운세')
+t2=d.get('t2') or d['title'].replace('운세','생년별 운세')
 p2=f"""{head(t2,d['sub'])}<div style="border-top:1.5px solid {LN}"></div>{yr}<div class=use><u>활용</u>{hl(d['use'],RED)}</div>{foot(D)}"""
 def doc(b): return f'<html><head><meta charset=utf-8><style>{css}</style></head><body><div class=top></div><div class=bot></div><div class=w>{b}</div></body></html>'
 os.makedirs(out,exist_ok=True)
