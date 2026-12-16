@@ -26,6 +26,7 @@ APRICOT = (231, 164, 92)
 CACAO = (118, 81, 60)
 SPROUT = (141, 173, 145)
 PLUM = (219, 142, 145)
+DAHONG = (181, 71, 58)  # 홍시 다홍 #B5473A (포인트 붉은색, 2026-12-17 추가)
 BROWN = CACAO
 RED = PLUM
 BAR = CACAO
@@ -101,7 +102,7 @@ def main(data_path, out_dir):
                 txt = lines[j].strip()
                 if 370 + d.textlength(txt, font=ft) > 1000:
                     print(f'OVERFLOW {NAMES[i]} {YEARS[i][j]}년생: {txt}'); warn = True
-                d.text((262, ly), YEARS[i][j] + '년생', font=fy, fill=APRICOT)
+                d.text((262, ly), YEARS[i][j] + '년생', font=fy, fill=DAHONG)
                 d.text((370, ly), txt, font=ft, fill=BROWN)
                 ly += 34
         im.convert('RGB').save(os.path.join(out_dir, f'{n + 1:02d}.jpg'), quality=92)
