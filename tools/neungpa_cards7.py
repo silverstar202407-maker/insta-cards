@@ -19,12 +19,12 @@ body{{margin:0;width:1080px;height:1350px;background:{BG};font-family:'Nanum Mye
 .tt{{text-align:center;font-size:62px;font-weight:800;margin:0;letter-spacing:-2px}}
 .sub{{align-self:center;background:{D};color:#fff;border-radius:30px;padding:2px 26px;font-size:26px;font-weight:800;margin:4px 0 12px}}
 .lst{{flex:1;display:flex;flex-direction:column;gap:9px;padding:0 14px}}
-.cd{{flex:1;display:flex;align-items:center;background:#fff;border-radius:18px;border:2px solid {LN};border-left:10px solid {D};padding:8px 20px 4px 16px;gap:20px;box-shadow:0 3px 8px rgba(0,0,0,.06)}}
+.cd{{flex:1;display:flex;align-items:center;background:#fff;border-radius:18px;border:2px solid {LN};border-left:10px solid {D};padding:5px 20px 0 16px;gap:20px;box-shadow:0 3px 8px rgba(0,0,0,.06)}}
 .bd{{flex:none;width:76px;height:76px;border-radius:50%;background:{D};color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;border:4px solid {LN}}}
 .tx{{flex:1}}.tg{{display:inline-block;background:{BG};color:{D};border:1.5px solid {LN};border-radius:20px;padding:0 14px;font-size:23px;font-weight:800}}
-.h{{font-size:38px;font-weight:800;line-height:1.2;margin-top:3px;word-break:keep-all}}
+.h{{font-size:37px;font-weight:800;line-height:1.2;margin-top:3px;word-break:keep-all}}
 .a{{font-size:31px;font-weight:800;line-height:1.25;color:#4a4d57;word-break:keep-all}}.a i{{font-style:normal;color:{D};margin-right:8px}}
-.nt{{text-align:center;font-size:33px;font-weight:800;color:{D};padding:10px 0 4px}}"""
+.nt{{text-align:center;font-size:33px;font-weight:800;color:{D};padding:6px 0 2px}}"""
 body=f'<div class=lab>능 파 명 리</div><div class=tt>{title}</div><div class=sub>{html.escape(d["sub"])}</div><div class=lst>{cards}</div><div class=nt>{html.escape(d["note"])}</div>{foot(D)}'
 doc=f'<html><head><meta charset=utf-8><style>{css}</style></head><body><div class=top></div><div class=bot></div><div class=w>{body}</div></body></html>'
 os.makedirs(out,exist_ok=True)
