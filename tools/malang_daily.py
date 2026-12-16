@@ -93,7 +93,7 @@ def main(data_path, out_dir):
             bb = d.textbbox((0, 0), NAMES[i], font=fn)
             gy = y0 + (bh - (ic.height + 6 + bb[3] - bb[1])) / 2
             im.alpha_composite(ic, (cx - ic.width // 2, int(gy)))
-            d.text((cx - d.textlength(NAMES[i], font=fn) / 2, gy + ic.height + 6 - bb[1]), NAMES[i], font=fn, fill=RED)
+            d.text((cx - d.textlength(NAMES[i], font=fn) / 2, gy + ic.height + 6 - bb[1]), NAMES[i], font=fn, fill=CACAO)
             lines = data['lines'][NAMES[i]]
             assert len(lines) == 4, f'{NAMES[i]} 줄 수가 4가 아님'
             ly = y0 + (bh - 4 * 34) / 2 - 4
