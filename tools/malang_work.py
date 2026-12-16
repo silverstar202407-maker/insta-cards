@@ -61,6 +61,11 @@ def cover(data):
     im.alpha_composite(Image.fromarray(grad), (0, H - gh))
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, 17), fill=CACAO); d.rectangle((0, H - 18, W, H), fill=CACAO)
+    lg = fit(logo, h=48)
+    lay = Image.new('RGBA', (W * 2, H * 2), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle(((W - lg.width) - 56, 36 * 2, (W + lg.width) + 56, (36 + lg.height + 24) * 2), radius=60, fill=CREAM + (230,))
+    im.alpha_composite(lay.resize((W, H), Image.LANCZOS))
+    im.alpha_composite(lg, ((W - lg.width) // 2, 48))
     t = fit(TITLE, w=880)
     ty = 1292 - t.height
     fblk = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
