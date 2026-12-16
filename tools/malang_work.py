@@ -61,12 +61,11 @@ def cover(data):
     im.alpha_composite(Image.fromarray(grad), (0, H - gh))
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, 17), fill=CACAO); d.rectangle((0, H - 18, W, H), fill=CACAO)
-    pill(im, 44, '출근길에 보세요!', F(SANS_B, 30), fill=DAHONG, h=54, padx=36)
     t = fit(TITLE, w=880)
-    ty = 1290 - 76 - 22 - t.height
+    ty = 1292 - t.height
+    pill(im, ty - 76 - 18, data['date_label'], F(SANS_B, 46), fill=DAHONG, h=76, padx=52)
     im.alpha_composite(t, ((W - t.width) // 2, ty))
     d = ImageDraw.Draw(im)
-    pill(im, ty + t.height + 22, data['date_label'], F(SANS_B, 46), fill=DAHONG, h=76, padx=52)
     return im
 
 INK = (84, 60, 46)
