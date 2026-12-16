@@ -28,7 +28,9 @@
 - 댓글 말투: "첫 번째, 사주에 ○○이 강한 사람." / "○○은 ~을 상징한다." / "~하는 편." 같은 짧은 한다체·명사형. 두 번째 댓글 끝에 한 줄 위로 + 🐹.
 - 주제 기록: malang-saju/feat_posted.txt ("날짜 미디어ID 제목") — 같은 주제·같은 사주 조합 반복 금지.
 
-## 오늘의 재물운 릴스 — 말랑햄찌 vs 딱딱햄찌 (2026-12-17 확정 양식)
-- tools/malang_money_reel.py data.json → reel.mp4(9:16, 10초, 햄찌 GIF 움직임 + assets/reel/bgm_bright.wav 경쾌한 BGM) + cover.jpg
+## 말랑햄찌 vs 딱딱햄찌 릴스 — 재물운·애정운·합격운 번갈아 (2026-12-17 확정 양식, 매일 09:00)
+- 순서: 2026-12-17 재물운 → 12-18 애정운 → 12-19 합격운 → 반복 ((날짜−2026-12-17)일 % 3 = 0 money, 1 love, 2 pass). 폴더 malang-saju/reel/{날짜}/ (12-17은 reel_money/2026-12-17), 기록 malang-saju/reel_posted.txt
+- 테마별 배경·포인트색(겹치지 않게): 재물=크림·금빛/회색, 애정=연분홍·매화핑크/남색, 합격=연민트·녹색/갈색. 햄찌 GIF: assets/reel/{money,love,pass}_{good,bad}.gif
+- tools/malang_reel.py data.json → reel.mp4(9:16, 10초, 햄찌 GIF 움직임 + assets/reel/bgm_bright.wav 경쾌한 BGM) + cover.jpg
 - 이미지엔 띠·생년만(말랑 3, 딱딱 3), 자세한 내용은 캡션. 캡션: 제목/날짜·일진 → 말랑햄찌 1~3위(띠 생년: 한 줄 + 실천 팁) → 딱딱햄찌 1~3위(겁주지 않는 실천 팁) → "내 띠가 있다면 팔로우와 좋아요, 저장 해주세요 🌱" → 해시태그 5개.
 - 햄찌: assets/reel/money_good.gif(엽전 든 말랑햄찌), money_bad.gif(주머니 터진 딱딱햄찌).

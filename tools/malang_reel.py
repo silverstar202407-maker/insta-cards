@@ -1,6 +1,6 @@
-"""말랑사주 「오늘의 재물운 — 말랑햄찌 vs 딱딱햄찌」 릴스(9:16, 10초, 움직이는 햄찌 + 경쾌한 BGM) 생성기.
+"""말랑사주 「오늘의 ○○운 — 말랑햄찌 vs 딱딱햄찌」 릴스(재물·애정·합격 3종 번갈아)(9:16, 10초, 움직이는 햄찌 + 경쾌한 BGM) 생성기.
 사용: python3 tools/malang_money_reel.py W/data.json W  → W/reel.mp4, W/cover.jpg
-data.json = {"date_label": "12월 17일 목요일", "good": [["닭띠","93년생"],…3개], "bad": [["양띠","91년생"],…3개]}
+data.json = {"theme": "money"|"love"|"pass", "date_label": "12월 17일 목요일", "good": [["닭띠","93년생"],…3개], "bad": [["양띠","91년생"],…3개]}
 디자인 고정(2026-12-17 확정): 크림 배경 + 위아래 카카오 줄, 위에서부터 말랑사주 로고(66px) → 날짜 알약 → "오늘의 재물운" →
 다홍 "내 재물운은 말랑할까?" → 좌 말랑햄찌(금빛)/우 딱딱햄찌(회색) 세로 카드(이름·설명·움직이는 햄찌·1~3위 띠+생년만) →
 "자세한 내용은 캡션에 ↓". 이미지에는 띠·생년만, 자세한 내용은 캡션.
@@ -9,6 +9,11 @@ import sys, os, json, io, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageSequence
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = os.path.join(R, 'malang-saju', 'assets')
 W, H = 1080, 1920
+THEMES = {
+ 'money': dict(title='오늘의 재물운', sub='내 재물운은 말랑할까?', bg=(255,253,249), mix=0.6, good=('돈이 술술 들어오는 띠',(201,140,60),'money_good.gif'), bad=('지갑 단속이 필요한 띠',(120,124,135),'money_bad.gif')),
+ 'love':  dict(title='오늘의 애정운', sub='내 애정운은 말랑할까?', bg=(253,236,236), mix=0.8, good=('사랑이 몽글몽글 피는 띠',(214,118,128),'love_good.gif'), bad=('마음 단속이 필요한 띠',(78,92,128),'love_bad.gif')),
+ 'pass':  dict(title='오늘의 합격운', sub='내 합격운은 말랑할까?', bg=(236,244,234), mix=0.8, good=('반가운 소식이 오는 띠',(96,146,104),'pass_good.gif'), bad=('한 번 더 점검할 띠',(150,112,86),'pass_bad.gif')),
+}
 CREAM=(250,241,228); CACAO=(118,81,60); DAH=(181,71,58); GOLD=(201,140,60); GRAY=(120,124,135)
 def F(n, s):
     for p in ['/usr/share/fonts/opentype/noto/', '/usr/share/fonts/noto-cjk/']:
@@ -21,19 +26,19 @@ def pill(im, y, t, f, fill, col, padx=34, h=64):
     im.alpha_composite(L.resize((W, H), Image.LANCZOS)); d = ImageDraw.Draw(im)
     bb = d.textbbox((0,0), t, font=f); d.text(((W-w)/2, y+(h-(bb[3]+bb[1]))/2), t, font=f, fill=col)
 def main(src, out):
-    data = json.load(open(src, encoding='utf-8'))
+    data = json.load(open(src, encoding='utf-8')); T = THEMES[data.get('theme', 'money')]
     bg = Image.open(os.path.join(A, 'bg.png')).convert('RGBA')
     s = max(W/bg.width, H/bg.height); bg = bg.resize((int(bg.width*s)+1, int(bg.height*s)+1), Image.LANCZOS)
     bg = bg.crop(((bg.width-W)//2, (bg.height-H)//2, (bg.width-W)//2+W, (bg.height-H)//2+H))
-    im = Image.blend(bg, Image.new('RGBA', (W, H), (255,253,249,255)), 0.6)
+    im = Image.blend(bg, Image.new('RGBA', (W, H), T['bg']+(255,)), T['mix'])
     d = ImageDraw.Draw(im); d.rectangle((0,0,W,18), fill=CACAO); d.rectangle((0,H-18,W,H), fill=CACAO)
     Y = 233
     lg = Image.open(os.path.join(A, 'work', 'logo.png')).convert('RGBA'); lg = lg.crop(lg.getbbox()); lg = lg.resize((int(lg.width*66/lg.height), 66), Image.LANCZOS)
     im.alpha_composite(lg, ((W-lg.width)//2, Y))
     pill(im, Y+96, data['date_label'], F('NotoSansCJK-Bold.ttc', 34), CACAO, CREAM); d = ImageDraw.Draw(im)
-    ctext(d, Y+152, '오늘의 재물운', F('NotoSansCJK-Black.ttc', 92), CACAO)
-    ctext(d, Y+280, '내 재물운은 말랑할까?', F('NotoSansCJK-Bold.ttc', 42), DAH)
-    S = [('말랑햄찌', '돈이 술술 들어오는 띠', GOLD, 'money_good.gif', data['good']), ('딱딱햄찌', '지갑 단속이 필요한 띠', GRAY, 'money_bad.gif', data['bad'])]
+    ctext(d, Y+152, T['title'], F('NotoSansCJK-Black.ttc', 92), CACAO)
+    ctext(d, Y+280, T['sub'], F('NotoSansCJK-Bold.ttc', 42), DAH)
+    S = [('말랑햄찌',)+T['good']+(data['good'],), ('딱딱햄찌',)+T['bad']+(data['bad'],)]
     CW = 460; y0 = Y+385; RS = 66; CH = 170+400+30+RS*3+30; slots = []
     for (name, sub, col, g, items), x0 in zip(S, [60, W-60-CW]):
         L = Image.new('RGBA', (W*2, H*2), (0,0,0,0)); ImageDraw.Draw(L).rounded_rectangle((x0*2, y0*2, (x0+CW)*2, (y0+CH)*2), radius=70, fill=(255,253,249,235), outline=col+(255,), width=5)
