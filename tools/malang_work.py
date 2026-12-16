@@ -63,7 +63,8 @@ def cover(data):
     d.rectangle((0, 0, W, 17), fill=CACAO); d.rectangle((0, H - 18, W, H), fill=CACAO)
     t = fit(TITLE, w=880)
     ty = 1292 - t.height
-    pill(im, ty - 76 - 18, data['date_label'], F(SANS_B, 46), fill=DAHONG, h=76, padx=52)
+    fblk = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
+    pill(im, ty - 76 - 34, data['date_label'], F(fblk if os.path.exists(fblk) else SANS_B, 48), fill=DAHONG, h=76, padx=52)
     im.alpha_composite(t, ((W - t.width) // 2, ty))
     d = ImageDraw.Draw(im)
     return im
