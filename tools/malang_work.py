@@ -20,7 +20,7 @@ def fit(im, w=None, h=None):
     s = min((w / im.width) if w else 9e9, (h / im.height) if h else 9e9)
     return im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
 
-bg = Image.blend(Image.open(os.path.join(A, 'bg.png')).convert('RGBA').resize((W, H), Image.LANCZOS), Image.new('RGBA', (W, H), (255, 253, 249, 255)), 0.5)
+bg = Image.blend(Image.open(os.path.join(A, 'bg.png')).convert('RGBA').resize((W, H), Image.LANCZOS), Image.new('RGBA', (W, H), (255, 253, 247, 255)), 0.78)
 logo = Image.open(os.environ.get('MALANG_LOGO', os.path.join(A, 'work', 'logo.png'))).convert('RGBA')
 logo = logo.crop(logo.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox())
 g = Image.open(os.path.join(A, 'hamster.gif'))
@@ -65,7 +65,7 @@ def cover(data):
     ly = 1306 - lg.height
     im.alpha_composite(lg, ((W - lg.width) // 2, ly))
     t = fit(TITLE, w=860)
-    ty = ly - 16 - t.height
+    ty = ly - 40 - t.height
     fblk = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
     pill(im, ty - 76 - 34, data['date_label'], F(fblk if os.path.exists(fblk) else SANS_B, 48), fill=DAHONG, h=76, padx=52)
     im.alpha_composite(t, ((W - t.width) // 2, ty))
