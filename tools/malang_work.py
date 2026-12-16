@@ -20,7 +20,7 @@ def fit(im, w=None, h=None):
     s = min((w / im.width) if w else 9e9, (h / im.height) if h else 9e9)
     return im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
 
-bg = Image.open(os.path.join(A, 'bg.png')).convert('RGBA').resize((W, H), Image.LANCZOS)
+bg = Image.blend(Image.open(os.path.join(A, 'bg.png')).convert('RGBA').resize((W, H), Image.LANCZOS), Image.new('RGBA', (W, H), (255, 253, 249, 255)), 0.5)
 logo = Image.open(os.environ.get('MALANG_LOGO', os.path.join(A, 'work', 'logo.png'))).convert('RGBA')
 logo = logo.crop(logo.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox())
 g = Image.open(os.path.join(A, 'hamster.gif'))
@@ -61,11 +61,12 @@ def cover(data):
     im.alpha_composite(Image.fromarray(grad), (0, H - gh))
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, 17), fill=CACAO); d.rectangle((0, H - 18, W, H), fill=CACAO)
-    pill(im, 890, '출근길에 보세요!', F(SANS_B, 28), fill=CACAO, h=50)
-    t = fit(TITLE, w=820); im.alpha_composite(t, ((W - t.width) // 2, 952))
+    pill(im, 44, '출근길에 보세요!', F(SANS_B, 30), fill=DAHONG, h=54, padx=36)
+    t = fit(TITLE, w=880)
+    ty = 1290 - 76 - 22 - t.height
+    im.alpha_composite(t, ((W - t.width) // 2, ty))
     d = ImageDraw.Draw(im)
-    sh = ctext(d, 952 + t.height + 10, '태어난 달로 보는 직장운 & 대인관계', F(SANS_B, 30), CACAO)
-    pill(im, 952 + t.height + 10 + sh + 16, data['date_label'], F(SANS_B, 34), fill=DAHONG, h=60, padx=40)
+    pill(im, ty + t.height + 22, data['date_label'], F(SANS_B, 46), fill=DAHONG, h=76, padx=52)
     return im
 
 INK = (84, 60, 46)
