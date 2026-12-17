@@ -34,3 +34,11 @@
 - tools/malang_reel.py data.json → reel.mp4(9:16, 10초, 햄찌 GIF 움직임 + assets/reel/bgm_bright.wav 경쾌한 BGM) + cover.jpg
 - 이미지엔 띠·생년만(말랑 3, 딱딱 3), 자세한 내용은 캡션. 캡션: 제목/날짜·일진 → 말랑햄찌 1~3위(띠 생년: 한 줄 + 실천 팁) → 딱딱햄찌 1~3위(겁주지 않는 실천 팁) → "내 띠가 있다면 팔로우와 좋아요, 저장 해주세요 🌱" → 해시태그 5개.
 - 햄찌: assets/reel/money_good.gif(엽전 든 말랑햄찌), money_bad.gif(주머니 터진 딱딱햄찌).
+
+## 말랑 월간운세 (2026-12-17 확정)
+- 생성기: `python3 tools/malang_monthly.py malang-saju/monthly/{YYYY-MM_띠}/data.json malang-saju/monthly/{YYYY-MM_띠}` → `monthly.gif`(움직이는 4:5), `reel.mp4`(4:5, 14.4초, 무음 트랙), `cover.jpg`
+- 기준 예시: `malang-saju/monthly/2027-01_rat/data.json`
+- data.json: `year`, `month`(1~12), `animal`(rat ox tiger rabbit dragon snake horse sheep monkey rooster dog pig), `cats`=[총운·재물운·대인관계·애정운 각각 [이름, 별점 ★☆ 5칸, 본문 4줄 안팎]], `years`=[["NN년생", 두 줄 얼추 채우는 본문] ×4]
+- 문체: 합니다체, 핵심 구절 `[[...]]` 하이라이트, "누가 봐도 저장할" 만큼 꽉 차게. 월은 절기월 기준(예: 1월 = 소한~입춘 전, 입춘 전까지는 전년도 세운)
+- 소재: `assets/monthly/hams/{animal}.gif`(띠 모자 햄찌), `assets/monthly/txt/`(띠 이름·m1~m12·2027·unse 자수 글씨). 2027 외 연도는 자수 글씨가 없어 명조체로 대신 씀
+- 인스타 게시: 단일 영상이라 `create_video_post`(video_url=reel.mp4, cover_url=cover.jpg, share_to_feed=true) → 릴스 + 피드 노출
