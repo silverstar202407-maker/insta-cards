@@ -604,5 +604,8 @@
    ],
    "tip": "작은 이득도 꼼꼼히 챙기기."
   }
- ]
+ ],
+ "images": {
+  "cover": "img/cover.png"
+ }
 }
