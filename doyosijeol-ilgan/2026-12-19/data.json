@@ -604,5 +604,8 @@
    ],
    "tip": "한 박자 늦은 답이 정답."
   }
- ]
+ ],
+ "images": {
+  "cover": "img/cover.png"
+ }
 }
