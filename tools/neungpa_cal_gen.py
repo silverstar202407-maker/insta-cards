@@ -61,27 +61,27 @@ def css(A,D):
 body{{margin:0;width:1080px;height:1350px;background:#fff;font-family:'Nanum Myeongjo';color:#26282e}}
 .top,.bot{{position:absolute;left:22px;right:22px;height:5px;background:{A}}}.top{{top:22px}}.bot{{bottom:22px}}
 .w{{position:absolute;left:22px;right:22px;top:34px;bottom:34px;display:flex;flex-direction:column}}
-.brand{{text-align:center;color:{A};font-size:27px;font-weight:700;letter-spacing:10px;margin-top:6px}}
-.pill{{align-self:center;background:{A};color:#fff;border-radius:40px;padding:6px 34px;font-size:32px;font-weight:700;margin-top:12px}}
-.big{{text-align:center;font-size:84px;font-weight:800;line-height:1.12;margin-top:12px;color:#1f2128}}.big2{{text-align:center;font-size:84px;font-weight:800;line-height:1.1;color:{D}}}
-.box{{margin:28px 18px 0;border-left:7px solid {A};background:{A}14;padding:16px 26px;font-size:29px;line-height:1.55;font-weight:700}}.box b{{color:{A}}}
-.sh{{display:flex;justify-content:space-between;align-items:baseline;margin:22px 22px 0;border-bottom:3px solid {A};padding-bottom:6px}}.sh .l{{font-size:32px;font-weight:800;color:{D}}}.sh .r{{font-size:22px;color:#888;font-weight:700}}
-.lg{{display:flex;align-items:center;margin:0 22px;border-bottom:1.5px solid #e4e4e4;height:88px}}
-.dot{{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;box-sizing:border-box}}
+.brand{{text-align:center;color:{A};font-size:27px;font-weight:700;letter-spacing:10px;margin-top:2px}}
+.pill{{align-self:center;background:{A};color:#fff;border-radius:40px;padding:8px 40px;font-size:38px;font-weight:700;margin-top:12px}}
+.big{{text-align:center;font-size:86px;font-weight:800;line-height:1.06;margin-top:10px;color:#1f2128}}.big2{{text-align:center;font-size:90px;font-weight:800;line-height:1.1;color:{D}}}
+.box{{margin:16px 18px 0;border-left:7px solid {A};background:{A}14;padding:12px 26px;font-size:29px;line-height:1.4;font-weight:700}}.box b{{color:{A}}}
+.sh{{display:flex;justify-content:space-between;align-items:baseline;margin:14px 22px 0;border-bottom:3px solid {A};padding-bottom:6px}}.sh .l{{font-size:38px;font-weight:800;color:{D}}}.sh .r{{font-size:25px;color:#888;font-weight:700}}
+.lg{{display:flex;align-items:center;margin:0 22px;border-bottom:1.5px solid #e4e4e4;flex:1;min-height:0}}
+.dot{{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;box-sizing:border-box}}
 .dg{{background:{D};color:#fff}}.gi{{border:3px solid {A};color:{D};background:{A}12}}.py{{border:2px solid #ddd;color:#555}}.hy{{border:2.5px dashed #a58f7a;color:#7a6652}}.dh{{background:#c0392b;color:#fff}}
-.lg .nm{{width:120px;text-align:center;font-size:32px;font-weight:800}}.lg .hj{{width:150px;text-align:center;font-size:36px;font-weight:800}}.lg .hj i{{display:block;font-size:17px;font-style:normal;color:#888;font-weight:700}}.lg .ds{{flex:1;font-size:28px;font-weight:800;line-height:1.3}}.lg .ds i{{display:block;font-style:normal;font-size:25px;color:#666;font-weight:700}}
-.pick{{display:flex;justify-content:space-around;margin-top:16px}}.pk{{text-align:center}}.pk .c{{width:96px;height:96px;border-radius:50%;background:{A};color:#fff;font-size:56px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto}}.pk .n{{font-size:36px;font-weight:800;margin-top:6px}}.pk .y{{font-size:21px;color:#666;font-weight:700}}.pk .p{{font-size:21px;color:{A};font-weight:700}}
-.hd{{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:10px}}.hd .c{{width:78px;height:78px;border-radius:50%;background:{A};color:#fff;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center}}.hd .t{{font-size:58px;font-weight:800;color:#1f2128}}.hd .t b{{color:{D}}}
-.yr{{text-align:center;font-size:23px;color:#555;font-weight:700;margin-top:4px}}
-.tg{{align-self:center;margin-top:8px;border-left:6px solid {A};background:{A}14;padding:4px 20px;font-size:26px;font-weight:800;color:{D}}}
-.wk{{display:grid;grid-template-columns:repeat(7,1fr);margin:14px 22px 0;border-bottom:2.5px solid {A};text-align:center;font-size:23px;font-weight:800;color:#666;padding-bottom:4px}}
+.lg .nm{{width:130px;text-align:center;font-size:38px;font-weight:800}}.lg .hj{{width:160px;text-align:center;font-size:42px;font-weight:800}}.lg .hj i{{display:block;font-size:20px;font-style:normal;color:#888;font-weight:700}}.lg .ds{{flex:1;font-size:31px;font-weight:800;line-height:1.3}}.lg .ds i{{display:block;font-style:normal;font-size:29px;color:#666;font-weight:700}}
+.pick{{display:flex;justify-content:space-around;margin:8px 0 6px}}.pk{{text-align:center}}.pk .c{{width:88px;height:88px;border-radius:50%;background:{A};color:#fff;font-size:50px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto}}.pk .n{{font-size:40px;font-weight:800;margin-top:6px}}.pk .y{{font-size:25px;color:#666;font-weight:700}}.pk .p{{font-size:25px;color:{A};font-weight:700}}
+.hd{{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:10px}}.hd .c{{width:86px;height:86px;border-radius:50%;background:{A};color:#fff;font-size:50px;font-weight:800;display:flex;align-items:center;justify-content:center}}.hd .t{{font-size:64px;font-weight:800;color:#1f2128}}.hd .t b{{color:{D}}}
+.yr{{text-align:center;font-size:27px;color:#555;font-weight:700;margin-top:4px}}
+.tg{{align-self:center;margin-top:8px;border-left:6px solid {A};background:{A}14;padding:4px 22px;font-size:31px;font-weight:800;color:{D}}}
+.wk{{display:grid;grid-template-columns:repeat(7,1fr);margin:14px 22px 0;border-bottom:2.5px solid {A};text-align:center;font-size:29px;font-weight:800;color:#666;padding-bottom:4px}}
 .gr{{display:grid;grid-template-columns:repeat(7,1fr);margin:0 22px;border-bottom:1px solid #e4e4e4}}
-.cell{{height:128px;text-align:center;padding-top:5px;box-sizing:border-box}}.cell .dot{{margin:0 auto;width:68px;height:68px;font-size:30px;line-height:1;flex-direction:column}}.cell .dot small{{font-size:15px;font-weight:700;margin-top:1px;opacity:.9}}.cell .lb{{font-size:17px;font-weight:800;margin-top:2px}}
-.cell .pl{{width:68px;height:68px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;color:#555}}.cell .pl small{{font-size:15px;color:#777}}
-.sm{{margin:12px 22px 0;background:{A}14;padding:10px 20px;font-size:25px;line-height:1.5;font-weight:700}}.sm b{{font-weight:800}}
+.cell{{height:127px;text-align:center;padding-top:3px;box-sizing:border-box}}.cell .dot{{margin:0 auto;width:98px;height:98px;font-size:42px;line-height:1;flex-direction:column}}.cell .dot small{{font-size:19px;font-weight:700;margin-top:2px;opacity:.9}}.cell .lb{{font-size:21px;font-weight:800;margin-top:0}}
+.cell .pl{{width:98px;height:98px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:42px;color:#555}}.cell .pl small{{font-size:19px;color:#777;margin-top:2px}}
+.sm{{margin:8px 22px 0;background:{A}14;padding:8px 20px;font-size:26px;line-height:1.4;font-weight:700}}.sm b{{font-weight:800}}
 .row{{display:flex;align-items:center;padding:12px 22px;gap:22px;flex:1}}.row:nth-child(even){{background:{A}14}}
-.rc{{width:96px;text-align:center}}.rc .c{{width:92px;height:92px;border-radius:50%;background:{A};color:#fff;font-size:42px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto}}.rc .y{{font-size:21px;font-weight:700;color:#444;margin-top:2px}}
-.rb{{flex:1}}.rb .t{{font-size:32px;font-weight:800;color:#1f2128;line-height:1.3}}.rb .t u{{text-decoration:none;display:inline-block;background:{D};color:#fff;font-size:19px;padding:1px 10px;margin-right:10px;vertical-align:5px;border-radius:3px}}.rb .d{{font-size:24px;line-height:1.5;font-weight:700;color:#333;margin-top:3px}}.rb .g{{font-size:23px;font-weight:800;color:{D};margin-top:3px}}.rb .g u{{text-decoration:none;border:1.5px solid {D};border-radius:12px;font-size:17px;padding:0 8px;margin-right:8px}}
+.rc{{width:128px;text-align:center}}.rc .c{{width:122px;height:122px;border-radius:50%;background:{A};color:#fff;font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto}}.rc .y{{font-size:25px;font-weight:700;color:#444;margin-top:2px}}
+.rb{{flex:1}}.rb .t{{font-size:40px;font-weight:800;color:#1f2128;line-height:1.3}}.rb .t u{{text-decoration:none;display:inline-block;background:{D};color:#fff;font-size:23px;padding:1px 10px;margin-right:12px;vertical-align:6px;border-radius:3px}}.rb .d{{font-size:28px;line-height:1.45;font-weight:700;color:#333;margin-top:3px}}.rb .g{{font-size:28px;font-weight:800;color:{D};margin-top:3px}}.rb .g u{{text-decoration:none;border:1.5px solid {D};border-radius:12px;font-size:20px;padding:0 9px;margin-right:9px}}
 """
 def doc(A,D,body): return f'<html><head><meta charset=utf-8><style>{css(A,D)}</style></head><body><div class=top></div><div class=bot></div><div class=w>{body}</div></body></html>'
 def cover(k):
@@ -92,8 +92,8 @@ def cover(k):
     pk=''.join(f'<div class=pk><div class=c>{z}</div><div class=n>{NM[z]}</div><div class=y>{ys(z)}</div><div class=p>달력 {2+2*i}p, 생년별 {3+2*i}p</div></div>' for i,z in enumerate(order))
     b=f'''<div class=brand>능 파 명 리</div><div class=pill>{sam} 삼합</div><div class=big>{names}</div><div class=big2>1월 길흉 달력</div>
 <div class=box>1월 1~4일은 경자월(庚子月), 5일 소한부터 <b>신축월(辛丑月)</b>이 시작된다. 매일 바뀌는 <b>일진의 지지</b>가 내 띠와 합하는지, 충하는지에 따라 하루의 결이 갈린다.</div>
-<div class=sh><span class=l>등급 보는 법</span><span class=r>일진 지지 × 내 띠</span></div>{tr}
-<div class=sh style="margin-top:20px"><span class=l>내 띠 찾기</span><span class=r>옆으로 넘겨 보세요 →</span></div><div class=pick>{pk}</div>'''
+<div class=sh><span class=l>등급 보는 법</span><span class=r>일진 지지 × 내 띠</span></div><div style="display:flex;flex-direction:column;flex:1">{tr}</div>
+<div class=sh style="margin-top:8px"><span class=l>내 띠 찾기</span><span class=r>옆으로 넘겨 보세요 →</span></div><div class=pick>{pk}</div>'''
     return doc(A,D,b)
 def calpage(k,z):
     sam,order,A,D,_=G[k];days=month_days();first=days[0].weekday()  # Mon=0
@@ -126,7 +126,7 @@ def yrpage(k,z):
         g=gz(y);ss=SS[g[0]];t,d1,tip=TT[ss]
         rows+=f'<div class=row><div class=rc><div class=c>{g}</div><div class=y>{y}년생</div></div><div class=rb><div class=t><u>{ss}</u>{t}</div><div class=d>{d1} {SENT2[z]}</div><div class=g><u>개운</u>{tip}</div></div></div>'
     b=f'''<div class=brand>능 파 명 리</div><div class=hd><div class=c>{z}</div><div class=t>{NM[z]} 생년별 <b>1월</b> 운세</div></div>
-<div class=box style="margin-top:14px;font-size:24px;padding:10px 22px">1월 신축월(辛丑月)의 천간 <b>신금(辛金)</b>이 태어난 해의 천간과 맺는 <b>십성</b>으로 풀었다. 같은 띠도 생년마다 받는 바람이 다르다.</div>
+<div class=box style="margin-top:12px;font-size:28px;padding:10px 22px">1월 신축월(辛丑月)의 천간 <b>신금(辛金)</b>이 태어난 해의 천간과 맺는 <b>십성</b>으로 풀었다. 같은 띠도 생년마다 받는 바람이 다르다.</div>
 <div style="display:flex;flex-direction:column;flex:1;margin-top:10px;border-top:2px solid {A}">{rows}</div>{foot(D)}'''
     return doc(A,D,b)
 def caption(k,info):
