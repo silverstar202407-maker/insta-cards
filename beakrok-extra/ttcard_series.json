@@ -12,14 +12,15 @@
    "label": "동지부터",
    "theme": "jade",
    "basis": "2026-12-22 동지(경자월 한가운데, 일양시생) 이후 띠별 흐름"
-  }
- ],
- "upcoming_basis": [
+  },
   {
    "dir": "beakrok-extra/ttcard/2027-01",
    "label": "1월 운세",
+   "theme": "rose",
    "basis": "2027-01-05 소한부터 신축월(辛丑月)"
-  },
+  }
+ ],
+ "upcoming_basis": [
   {
    "dir": "beakrok-extra/ttcard/2027-02",
    "label": "2월 운세",
