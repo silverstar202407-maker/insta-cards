@@ -26,3 +26,4 @@
 2026-12-22 14 beakrok-extra/ttcard/2027-01/02 소띠
 2026-12-23 09 beakrok-extra/ttcard/2027-01/03 호랑이띠
 2026-12-23 14 beakrok-extra/ttcard/2027-01/04 토끼띠
+2026-12-24 09 beakrok-extra/ttcard/2027-01/05 용띠
