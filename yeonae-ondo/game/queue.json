@@ -1,0 +1,51 @@
+[
+ {
+  "slug": "tug",
+  "title": "썸 줄다리기",
+  "game": "두 캐릭터(또는 두 팀)가 당기는 줄의 하트 매듭이 좌우로 오가다 가운데 표시선에 딱 맞을 때",
+  "results": "누가 더 좋아하는지 8가지 결과",
+  "used": null
+ },
+ {
+  "slug": "reply_roulette",
+  "title": "카톡 답장 룰렛",
+  "game": "룰렛 화살표(또는 원판)가 하트 칸에 딱 맞을 때. 실제 메신저 앱의 로고·이름·화면은 쓰지 않고 말풍선으로만 표현",
+  "results": "그 사람의 답장 8가지",
+  "used": null
+ },
+ {
+  "slug": "seesaw",
+  "title": "커플 시소",
+  "game": "시소가 딱 수평이 될 때",
+  "results": "우리 궁합 유형 8가지",
+  "used": null
+ },
+ {
+  "slug": "breakup_timer",
+  "title": "이별 폭탄 해체",
+  "game": "장난감 같은 하트 타이머의 바늘이 0에 딱 맞을 때(터지는 장면 없이 꽃가루로 성공 표현)",
+  "results": "내 이별 극복 유형 8가지",
+  "used": null
+ },
+ {
+  "slug": "magnet",
+  "title": "끌림 자석",
+  "game": "자석 두 개가 딱 마주 볼 때",
+  "results": "내가 끌리는 사람 유형 8가지",
+  "used": null
+ },
+ {
+  "slug": "lock",
+  "title": "마음의 자물쇠",
+  "game": "열쇠가 하트 자물쇠에 딱 맞을 때",
+  "results": "마음이 열리는 순간 8가지",
+  "used": null
+ },
+ {
+  "slug": "elevator",
+  "title": "엘리베이터 심쿵",
+  "game": "엘리베이터가 층 표시선에 딱 맞을 때",
+  "results": "문이 열리면 만나는 인연 8가지",
+  "used": null
+ }
+]
