@@ -7,7 +7,7 @@
 - `scenes/<이름>.js` 가 `window.draw=(f,cover)=>dataURL` 을 정의한다. `common.js` 뒤에 이어 붙여 묶인다(import 금지, common 의 이름을 다시 선언하지 않는다).
 - **성공이 아닌 프레임은 52프레임 주기로 똑같아야 한다**(render.js 가 재사용함). 움직임은 f/52 의 정수 배 주기로만 만들고, 잠김 화면 글자에 회차 번호를 넣지 않는다.
 - 움직임은 성공 프레임에서 가장 빠르고, 바로 앞뒤 프레임은 눈에 띄게 어긋나야 한다(30px 이상).
-- 첫 성공 전 접근(near)에 따라 캐릭터가 놀라고 조명이 밝아진다. 성공하면 배경색·햇살·꽃가루·환호.
+- 첫 성공 전 접근(near)에 따라 캐릭터가 놀라고 조명이 밝아진다. 성공하면 배경색·흩어진 하트·꽃가루·환호.
 
 ## common.js 주요 함수
 clock(f,cover)→{k,d,win,near,ph,dir}, tint(win,near), sky([색..]), burst(win,k,제외영역), crowd(캐릭터,win,near,보는x,ph), avatar({...}), face(), box(), cyl(), studs(), M(색,잠김색섞기), hg(하트 도형), dots(점선 윤곽), lcd(전광판), FRONT/MID(관중), pill()/duo()/txt()(제목 글자)
@@ -30,3 +30,6 @@ bash make.sh <이름> test → build/<이름>_check.jpg 를 보고 고친다. �
 bash make.sh <이름> all <출력폴더> B 11 "43:67,71,74,79;48:67,72,76,79;40:67,71,76,79;50:66,69,74,78" (코드 진행·스타일·seed 는 회차마다 바꾼다)
 
 예시: scenes/jump.js(점프맵), scenes/claw.js(뽑기), scenes/heart_standalone.js(하트), samples/*.jpg(승인된 화면)
+
+## 배경 효과 규칙 (EB 지정 2026-12-24)
+가운데에서 사방으로 뻗는 빛줄기·방사형 줄무늬는 욱일기처럼 보이므로 절대 쓰지 않는다. 집중 효과는 흩어진 하트(common.js 의 rays 그룹이 이제 이것이다), 구름 고리, 방울, 꽃가루로 낸다. 흰 바탕에 빨간 원도 쓰지 않는다.
