@@ -124,7 +124,7 @@ def hdr(im,pg):
 # ---- cover
 def cover():
     im=base(); lg=fit(LOGO,h=56); im.alpha_composite(lg,((W-lg.width)//2,50))
-    TL=D['title'].split('\n'); src=Image.open(P(D['photo'])).convert('RGB'); pw,phh=940,(800 if len(TL)==1 else 690)
+    TL=D['title'].split('\n'); src=Image.open(P(D['photo'])).convert('RGB') if os.path.exists(P(D.get('photo','-'))) else Image.new('RGB',(940,800),(232,220,204)); pw,phh=940,(800 if len(TL)==1 else 690)
     sc=max(pw/src.width,phh/src.height); src=src.resize((round(src.width*sc),round(src.height*sc)),Image.LANCZOS)
     ox=(src.width-pw)//2; oy=int((src.height-phh)*D.get('photo_y',0.5)); ph=src.crop((ox,oy,ox+pw,oy+phh)).convert('RGBA')
     px=(W-pw)//2; py=132; m=Image.new('L',ph.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,pw-1,phh-1),34,fill=255); ph.putalpha(m)
