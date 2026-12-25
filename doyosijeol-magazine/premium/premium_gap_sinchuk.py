@@ -52,7 +52,7 @@ def cover():
         f'<div style="position:relative;flex-grow:1;background:#f6f2ea;overflow:hidden">'
         f'<img src="{img["cover"]}" style="position:absolute;top:0;left:0;width:1080px;height:810px;display:block">'
         f'<div style="position:absolute;left:0;top:500px;width:1080px;height:312px;background:linear-gradient(to bottom,rgba(246,242,234,0) 0%,rgba(246,242,234,0.55) 45%,rgba(246,242,234,0.92) 80%,#f6f2ea 100%)"></div>'
-        f'<div style="position:absolute;left:0;right:0;bottom:0;height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 60px 70px;box-sizing:border-box">'
+        f'<div style="position:absolute;left:0;right:0;top:800px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 60px 10px;box-sizing:border-box">'
         f'<div style="display:flex;gap:14px;align-items:center">'
         f'<p style="margin:0;font-size:28px;font-weight:900;color:#fff;background:{P["pri"]};border-radius:40px;padding:9px 30px;letter-spacing:2px">도요시절</p>'
         f'<p style="margin:0;font-size:28px;font-weight:900;color:{P["pri"]};background:linear-gradient(90deg,#e9cf8f,#c99a45);border-radius:40px;padding:9px 30px">★ 구독자 전용 프리미엄 운세</p></div>'
