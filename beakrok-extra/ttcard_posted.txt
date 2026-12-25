@@ -29,3 +29,4 @@
 2026-12-24 09 beakrok-extra/ttcard/2027-01/05 용띠
 2026-12-24 14 beakrok-extra/ttcard/2027-01/06 뱀띠
 2026-12-25 09 beakrok-extra/ttcard/2027-01/07 말띠
+2026-12-25 14 beakrok-extra/ttcard/2027-01/08 양띠
