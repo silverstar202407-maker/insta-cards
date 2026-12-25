@@ -218,9 +218,9 @@ def photo(pg,p):
     im=base(); hdr(im,pg); d=ImageDraw.Draw(im)
     pillc(im,W/2,160,p['kicker'],F(SK,30),DAH,(255,255,255),h=54); tr(im,W/2,236,p['title'],F(SK,64),CACAO,-3)
     y=330; gw,gh=940,380
-    for q in p['photos']:
+    for q,fy in zip(p['photos'],p.get('photos_y',[0.5]*9)):
         t=Image.open(P(q)).convert('RGB'); sc=max(gw/t.width,gh/t.height); t=t.resize((round(t.width*sc)+1,round(t.height*sc)+1),Image.LANCZOS)
-        ox=(t.width-gw)//2; oy=(t.height-gh)//2; t=t.crop((ox,oy,ox+gw,oy+gh)).convert('RGBA')
+        ox=(t.width-gw)//2; oy=int((t.height-gh)*fy); t=t.crop((ox,oy,ox+gw,oy+gh)).convert('RGBA')
         m=Image.new('L',t.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,gw-1,gh-1),26,fill=255); t.putalpha(m); im.alpha_composite(t,(70,y))
         rr(im,(69,y-1,70+gw+1,y+gh+1),27,None,outline=CACAO+(255,),width=3); y+=gh+16
     box=(70,y+4,1010,1300); rr(im,box,28,(255,251,244,245)); stitch_rect(im,box,28)
