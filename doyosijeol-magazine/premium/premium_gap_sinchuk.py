@@ -49,13 +49,15 @@ SEP = '<div style="height:1.5px;background:#ddd5c6"></div>'
 
 def cover():
     return page(
-        f'<img src="{img["cover"]}" style="width:1080px;height:780px;object-fit:cover;display:block">'
-        f'<div style="flex-grow:1;background:#f6f2ea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px 60px;box-sizing:border-box">'
+        f'<div style="position:relative;flex-grow:1;background:#f6f2ea;overflow:hidden">'
+        f'<img src="{img["cover"]}" style="position:absolute;top:0;left:0;width:1080px;height:810px;display:block">'
+        f'<div style="position:absolute;left:0;top:500px;width:1080px;height:312px;background:linear-gradient(to bottom,rgba(246,242,234,0) 0%,rgba(246,242,234,0.55) 45%,rgba(246,242,234,0.92) 80%,#f6f2ea 100%)"></div>'
+        f'<div style="position:absolute;left:0;right:0;bottom:0;height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 60px 70px;box-sizing:border-box">'
         f'<div style="display:flex;gap:14px;align-items:center">'
         f'<p style="margin:0;font-size:28px;font-weight:900;color:#fff;background:{P["pri"]};border-radius:40px;padding:9px 30px;letter-spacing:2px">도요시절</p>'
         f'<p style="margin:0;font-size:28px;font-weight:900;color:{P["pri"]};background:linear-gradient(90deg,#e9cf8f,#c99a45);border-radius:40px;padding:9px 30px">★ 구독자 전용 프리미엄 운세</p></div>'
         f'<h1 style="margin:0;font-size:84px;line-height:1.18;font-weight:900;color:#141414;text-align:center;letter-spacing:-3px">갑목 일간<br><span style="color:{GOLD}">1월 신축월</span> 운세</h1>'
-        f'<p style="margin:0;font-size:32px;font-weight:700;color:{P["pri"]};letter-spacing:1px">2027. 1. 5 – 2027. 2. 3</p></div>', P["pri"])
+        f'<p style="margin:0;font-size:32px;font-weight:700;color:{P["pri"]};letter-spacing:1px">2027. 1. 5 – 2027. 2. 3</p></div></div>', P["pri"])
 
 
 INFO = [
