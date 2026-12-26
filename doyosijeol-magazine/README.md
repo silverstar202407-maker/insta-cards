@@ -9,3 +9,4 @@
 - 그림: 린넨 위 사실적인 한국 전통 자수(귀여운 캐릭터 아님). 그날 그림이 없으면 assets/img 기본 그림을 쓰고, 프롬프트를 함께 준다.
 - 매거진 표현(Editor, 몇 번째 이야기, 매거진) 쓰지 않음. 테마 색은 palettes.json 순서대로 매일 바꿈.
 - 날짜별 폴더: doyosijeol-magazine/YYYY-MM-DD/ (data.json, caption.txt, prompts.txt, 01~09 png)
+- 그림 모음: doyosijeol-magazine/library/ (사용자가 준 그림을 모아 둔 곳, 폴더마다 README 에 장면·쓸 칸 정리)
