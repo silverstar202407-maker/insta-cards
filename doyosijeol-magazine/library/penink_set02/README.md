@@ -13,4 +13,4 @@
 - p6_dog_pig.png — 개·돼지 (21:9) 툇마루에 기댄 흰 진돗개와 흑돼지, 배추 바구니
 - outro_hanok_sunset.png — 마지막 장(16:9) 해 질 녘 설경 한옥 마을
 
-그림 띠가 얇으므로 positions 참고값: info center 61%, p1 center 57%, p2 center 30%, p3 center 36%, p4 center 40%, p5 center 18%, p6 center 57%, outro center 60%. 넣은 뒤 그림 띠를 꼭 확인할 것.
+그림 띠가 얇으므로 positions 참고값(2026-12-27 확인): info center 61%, p1 center 48%, p2 center 26%, p3 center 30%, p4 center 36%, p5 center 21%, p6 center 45%, outro center 60%. 넣은 뒤 그림 띠를 꼭 확인할 것.
