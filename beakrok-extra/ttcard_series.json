@@ -18,14 +18,15 @@
    "label": "1월 운세",
    "theme": "rose",
    "basis": "2027-01-05 소한부터 신축월(辛丑月)"
-  }
- ],
- "upcoming_basis": [
+  },
   {
    "dir": "beakrok-extra/ttcard/2027-02",
    "label": "2월 운세",
+   "theme": "sky",
    "basis": "2027-02-04 입춘부터 정미년 임인월(壬寅月), 설날 2027-02-06"
-  },
+  }
+ ],
+ "upcoming_basis": [
   {
    "dir": "beakrok-extra/ttcard/2027-03",
    "label": "3월 운세",
