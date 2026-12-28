@@ -2,7 +2,7 @@
 사용: python3 neungpa_weekly.py data.json OUTDIR   -> OUTDIR/01~05.jpg
 data.json = {"week":"12월 둘째 주","kind":"운세","range":"12월 7일(월) ~ 13일(일), 경자월(庚子月)",
   "pal":"blue|pink|gold|teal|purple|...", "ad":"A|B|C",
-  "rows":[{"z":"子","star":4,"h":"헤드라인.","d":"~하고, ~엔 ~라.","good":"12일(토) 申子합","bad":"7일(월) 子卯형",
+  "rows":[{"z":"子","star":4,"h":"헤드라인.","d":"~하고, ~엔 ~라."(두 줄이면 ["줄1","줄2"]),"good":"12일(토) 申子합","bad":"7일(월) 子卯형",
            "ys":[생년 4줄]} x12 (子~亥 순)]}
 1,2장: 띠별(별점+헤드라인, 한 줄, 좋은 날/조심)  3,4장: 생년별(형광펜)  5장: 광고(포인트색 재색칠)
 """
@@ -40,11 +40,12 @@ def page(d, P, body, t2, half):
 .c{{flex:1;min-width:0;padding-right:16px}}
 .h{{font-size:42px;font-weight:800;color:{D};white-space:nowrap;overflow:hidden;letter-spacing:-.5px}}.h i{{font-style:normal;font-size:27px;letter-spacing:1px;margin-right:12px;vertical-align:5px}}.h i u{{text-decoration:none;color:{LN}}}
 .d{{font-size:33px;font-weight:700;margin:8px 0 8px;white-space:nowrap;overflow:hidden;letter-spacing:-.5px}}
+.two .h{{font-size:39px;line-height:1.1}}.two .t{{font-size:25px;line-height:1.36;margin-top:1px}}.two .t .p{{font-size:21px;line-height:30px;padding:0 11px;vertical-align:1px}}.dd{{margin:3px 0 4px}}.d2{{font-size:30px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;letter-spacing:-.8px}}
 .t{{font-size:27px;font-weight:800;white-space:nowrap;overflow:hidden}}.t .p{{display:inline-block;color:#fff;padding:1px 12px;border-radius:4px;margin-right:9px;font-size:24px}}
 .g{{color:#2e7a55;margin-right:14px}}.g .p{{background:#2e7a55}}.x{{color:#9a3040}}.x .p{{background:#8f2f3d}}
 .y{{font-size:33px;font-weight:700;line-height:1.16;white-space:nowrap;overflow:hidden;letter-spacing:-.5px}}.y b{{color:{D};margin-right:14px}}
 .mk{{background:linear-gradient(transparent 58%,{LN} 58%)}}"""
-    js = """<script>document.fonts.ready.then(()=>document.querySelectorAll('.tt,.h,.d,.t,.y').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>16){s-=1;e.style.fontSize=s+'px'}}))</script>"""
+    js = """<script>document.fonts.ready.then(()=>document.querySelectorAll('.tt,.h,.d,.d2,.t,.y').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>16){s-=1;e.style.fontSize=s+'px'}}))</script>"""
     return (f'<html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>{css}</style></head><body><div class="w">'
             f'<div class="lb">능파명리</div><div class="tt">{d["week"]} <em>{t2}</em></div><div class="sb">{d["range"]} {half}/2</div>'
             f'<div class="tb">{body}</div>{foot(L)}</div>{js}</body></html>')
@@ -55,7 +56,7 @@ def build(d):
         b = ''
         for r in d['rows'][half*6:half*6+6]:
             st = '★'*r['star'] + f'<u>{"★"*(5-r["star"])}</u>'
-            b += (f'<div class="r">{badge(r["z"])}<div class="c"><div class="h"><i>{st}</i>{r["h"]}</div><div class="d">{r["d"]}</div>'
+            b += (f'<div class="r">{badge(r["z"])}<div class="c{"" if isinstance(r["d"], str) else " two"}"><div class="h"><i>{st}</i>{r["h"]}</div>' + (f'<div class="d">{r["d"]}</div>' if isinstance(r["d"], str) else '<div class="dd">' + ''.join(f'<div class="d2">{x}</div>' for x in r["d"]) + '</div>') +
                   f'<div class="t"><span class="g"><span class="p">좋은 날</span>{r["good"]}</span><span class="x"><span class="p">조심</span>{r["bad"]}</span></div></div></div>')
         out.append(page(d, P, b, f'띠별 {d["kind"]}', half+1))
     for half in (0, 1):
