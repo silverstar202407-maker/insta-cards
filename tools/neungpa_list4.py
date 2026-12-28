@@ -65,6 +65,8 @@ def page(p, P, k):
 .h{{font-size:41px;font-weight:800;white-space:nowrap;overflow:hidden;letter-spacing:-1px}}.h .tg{{display:inline-block;background:{D};color:#fff;font-size:25px;padding:3px 12px;border-radius:5px;vertical-align:7px;margin-right:12px;letter-spacing:0}}
 .b{{font-size:30px;font-weight:700;line-height:1.45;margin:6px 0 6px;letter-spacing:-.5px;word-break:keep-all}}.b em{{font-style:normal;font-weight:800}}
 .u{{font-size:28px;font-weight:800;color:{D};white-space:nowrap;overflow:hidden}}.u span{{display:inline-block;border:2px solid {D};border-radius:20px;font-size:22px;padding:0 9px;margin-right:9px;vertical-align:3px}}"""
+    if len(p['rows']) >= 5:  # 5행: 제목 잘림 방지, 행 간격 조정
+        css += ".tt,.lb,.kk,.ld{flex:none}.kk{margin-top:2px}.lb{margin-top:10px}.tt{line-height:1.2}.ld{margin:6px 18px 10px;padding:9px 20px}.h{font-size:39px;line-height:1.15}.b{line-height:1.34;margin:3px 0 4px}.u{line-height:1.25}"
     js = """<script>document.fonts.ready.then(()=>{document.querySelectorAll('.bd').forEach(e=>{const n=e.textContent.length;e.style.fontSize=(n<=1?70:n==2?44:36)+'px'});document.querySelectorAll('.tt,.h,.u').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>16){s-=1;e.style.fontSize=s+'px'}});document.querySelectorAll('.b').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(e.getClientRects().length&&e.scrollHeight>s*1.45*2+4&&s>18){s-=1;e.style.fontSize=s+'px'}})})</script>"""
     rows = ''
     for r in p['rows']:
