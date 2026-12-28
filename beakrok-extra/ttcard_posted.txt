@@ -35,3 +35,4 @@
 2026-12-27 09 beakrok-extra/ttcard/2027-01/11 개띠
 2026-12-27 14 beakrok-extra/ttcard/2027-01/12 돼지띠
 2026-12-28 09 beakrok-extra/ttcard/2027-02/01 쥐띠
+2026-12-28 14 beakrok-extra/ttcard/2027-02/02 소띠
