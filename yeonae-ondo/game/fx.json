@@ -1,0 +1,10 @@
+{
+ "shadow": true,
+ "rim": true,
+ "godrays": true,
+ "bloom": true,
+ "fog": true,
+ "particles": true,
+ "vignette": true,
+ "grade": true
+}

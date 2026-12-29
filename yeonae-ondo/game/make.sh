@@ -1,8 +1,9 @@
 #!/bin/bash
 # bash make.sh <이름> test            → build/<이름>_check.jpg (시작·접근·직전·성공·표지 5칸)
+# 빛 효과: 기본값은 fx.json. 한 번만 바꿔 그리려면 앞에 FX=none | FX=all | FX=-godrays,-fog (끄기) | FX=bloom,rim (이것만 켜기)
 # bash make.sh <이름> all <출력폴더> <B|C> <seed> "<코드 진행>"  → reel.mp4, scenes/*.jpg, check.jpg
 set -e; cd "$(dirname "$0")"; X=$1; mkdir -p build; [ -d node_modules ] || npm i --no-audit --no-fund >/dev/null 2>&1
-cat common.js scenes/$X.js > build/$X.src.js
+cat common.js fx.js scenes/$X.js > build/$X.src.js
 npx esbuild build/$X.src.js --bundle --format=iife --minify --log-level=error --outfile=build/$X.bundle.js
 if [ "$2" = test ]; then node render.js $X test 0,8,12,13
  ffmpeg -v error -y -i build/${X}_0.jpg -i build/${X}_8.jpg -i build/${X}_12.jpg -i build/${X}_13.jpg -i build/${X}_cover.jpg -filter_complex "hstack=5,scale=2300:-2" build/${X}_check.jpg; exit; fi
