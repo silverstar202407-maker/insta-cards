@@ -445,24 +445,24 @@
   }
  ],
  "images": {
-  "cover": "doyosijeol-magazine/library/penink_set03/cover_mouse_lake_sunrise.png",
-  "info": "doyosijeol-magazine/library/penink_set05/p3_dragon_snake.png",
-  "p1": "doyosijeol-magazine/library/penink_set03/p1_rat_ox.png",
-  "p2": "doyosijeol-magazine/library/penink_set03/p2_tiger_rabbit.png",
-  "p3": "doyosijeol-magazine/library/penink_set02/p3_dragon_snake.png",
-  "p4": "doyosijeol-magazine/library/penink_set05/p4_horse_goat.png",
-  "p5": "doyosijeol-magazine/library/penink_set03/p5_monkey_rooster.png",
-  "p6": "doyosijeol-magazine/library/penink_set05/p6_dog_pig.png",
-  "outro": "doyosijeol-magazine/library/penink_set03/outro_hanok_sunrise_stream.png"
+  "cover": "img/cover.png",
+  "info": "img/info.png",
+  "p1": "img/p1.png",
+  "p2": "img/p2.png",
+  "p3": "img/p3.png",
+  "p4": "img/p4.png",
+  "p5": "img/p5.png",
+  "p6": "img/p6.png",
+  "outro": "img/outro.png"
  },
  "positions": {
   "info": "center 35%",
-  "p1": "center 48%",
+  "p1": "center 42%",
   "p2": "center 40%",
-  "p3": "center 12%",
-  "p4": "center 32%",
-  "p5": "center 35%",
-  "p6": "center 35%",
-  "outro": "center 60%"
+  "p3": "center 48%",
+  "p4": "center 50%",
+  "p5": "center 30%",
+  "p6": "center 52%",
+  "outro": "center 50%"
  }
 }
