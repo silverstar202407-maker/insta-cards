@@ -42,3 +42,4 @@
 2026-12-30 14 beakrok-extra/ttcard/2027-02/06 뱀띠
 2026-12-31 09 beakrok-extra/ttcard/2027-02/07 말띠
 2026-12-31 14 beakrok-extra/ttcard/2027-02/08 양띠
+2027-01-01 09 beakrok-extra/ttcard/2027-02/09 원숭이띠
