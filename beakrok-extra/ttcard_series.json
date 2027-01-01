@@ -24,14 +24,15 @@
    "label": "2월 운세",
    "theme": "sky",
    "basis": "2027-02-04 입춘부터 정미년 임인월(壬寅月), 설날 2027-02-06"
-  }
- ],
- "upcoming_basis": [
+  },
   {
    "dir": "beakrok-extra/ttcard/2027-03",
    "label": "3월 운세",
+   "theme": "plum",
    "basis": "2027-03-06 경칩부터 계묘월(癸卯月)"
-  },
+  }
+ ],
+ "upcoming_basis": [
   {
    "dir": "beakrok-extra/ttcard/2027-04",
    "label": "4월 운세",
