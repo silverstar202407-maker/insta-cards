@@ -45,3 +45,4 @@
 2027-01-01 09 beakrok-extra/ttcard/2027-02/09 원숭이띠
 2027-01-01 14 beakrok-extra/ttcard/2027-02/10 닭띠
 2027-01-02 09 beakrok-extra/ttcard/2027-02/11 개띠
+2027-01-02 14 beakrok-extra/ttcard/2027-02/12 돼지띠
